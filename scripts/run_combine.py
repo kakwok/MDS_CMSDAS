@@ -23,10 +23,8 @@ if __name__ == "__main__":
     parser.add_option('--dryRun', dest='dryRun', action="store_true",default = False, help='print cmds')
     (options, args) = parser.parse_args()
 
-    #list all the DT cards
-    CMSSW_BASE = os.getenv('CMSSW_BASE')
-
-    card_dir= CMSSW_BASE + "/src/solution/MDS_CMSDAS/combine/datacards/"
+    # datacards written by create_datacard.ipynb, relative to this repository
+    card_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "combine", "datacards") + "/"
 
     output_tree_dir = card_dir.replace('datacards', 'limitTrees')
     print(output_tree_dir)

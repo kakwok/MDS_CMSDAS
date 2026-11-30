@@ -103,6 +103,16 @@ listed here for approval once the notebook is drafted.
 |---|---|---|---|---|---|---|---|
 | [ ] ⏳ | 8.1 | N | [7] | Pick events by a physics criterion (e.g. a region-B cluster, N_hits > 500, small Δφ) and predict the display before viewing it | Connecting reco variables to detector pictures | ★ | |
 
+## Implementation status
+
+The recommended set below and all M rows are implemented on `eaf-upgrade-2026` (student notebooks in `scripts/`)
+and `solutions-2026` (full notebooks in `solutions/`). New cells carry the tags `new-exercise` and `pending-approval`
+and a "🆕 … pending approval" heading, so rejected ones are easy to remove. They are **not yet executed** (see the plan's guardrail).
+
+Differences from the table:
+- 2.2 is implemented too (small; drop it if not wanted).
+- 4.1 computes efficiencies from arrays (`efficiency(x, lo, hi)`) instead of `hist` slicing, which keeps the flow-bin bookkeeping out of the way.
+
 ## Recommended set
 
 New cells (⏳): **2.5, 2.7, 3.4, 3.6, 4.2, 4.5, 5.3, 5.4, 6.2, 6.4**.
