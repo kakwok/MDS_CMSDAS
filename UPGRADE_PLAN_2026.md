@@ -74,6 +74,12 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
   xrootd access. First-time gotchas: link the uscms work area
   (`ln -s /uscms_data/d3/$USER ~/uscmswork`), and set up a grid proxy for EOS
   (certificate in `~/.globus`, then `voms-proxy-init --valid 192:00 -voms cms`). A short `SETUP_EAF.md` is also added to this repo.
+- **New Ep02, coffea and arrays (`coffea_arrays.ipynb`):** a standalone episode before the physics. It shows
+  how coffea loads the events (`load_events`) and the array-masking techniques used in `lib/analysis.py`,
+  on 3 toy events with the array printed after each step. Notebooks should teach on their own, so code is not
+  hidden unless it was explained before: `ABCD_validation.ipynb` prints the `lib/analysis.py` source with a
+  walk-through. All later episodes move up by one (Ep03 LLP lifetimes … Ep07 Limits, Ep08 Reinterpretation,
+  Ep09 Event display).
 - **Backup setup (kept):** the current Jupyter-on-cmslpc instructions stay as
   a "Backup: Jupyter on the cmslpc node" section on the setup page. That is
   the ssh tunnel, `cmsrel` and `jupyter notebook --no-browser`, plus the EOS
@@ -116,10 +122,10 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
 3. Implement the choices. Student cells get `# TODO` / `...` with a physics
    prompt. The full code goes in `solutions/` on `solutions-2026`.
 
-## Goal 3: Ep07 Reinterpretation
+## Goal 3: Ep08 Reinterpretation
 
-The new chapter goes right after Limits (Ep06). Event display moves to
-`08-EventDisplay.md` and is marked optional.
+The new chapter goes right after Limits (Ep07). Event display moves to
+`09-EventDisplay.md` and is marked optional.
 
 ### Physics target
 
@@ -131,9 +137,9 @@ The new chapter goes right after Limits (Ep06). Event display moves to
 
 ### Two results from the same full-sim samples
 
-Both results go through the **unchanged Ep06 ABCD card** and Combine.
+Both results go through the **unchanged Ep07 ABCD card** and Combine.
 
-- **(A) Full-sim line:** HNL reco yields with the Ep04–06 selection in the
+- **(A) Full-sim line:** HNL reco yields with the Ep05–07 selection in the
   ABCD bins.
 - **(B) Efficiency-map line:** the generator-level info of the same samples is
   run through the EXO-20-015 reinterpretation material:
@@ -188,7 +194,7 @@ Students compare A, B and the paper's curve. Lifetime reweighting, to scan
 3. Goal 1 notebook conversion, one notebook at a time, each through the
    execution round and human approval.
 4. Lesson pages (`gh-pages-eaf-2026`).
-5. Ep07 notebook and generation script.
+5. Ep08 notebook and generation script.
 6. Chosen exercises and solutions.
 
 ## Execution status (2026-11-30)
