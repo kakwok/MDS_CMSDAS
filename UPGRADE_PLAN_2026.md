@@ -189,6 +189,15 @@ Students compare A, B and the paper's curve. Lifetime reweighting, to scan
 5. Ep07 notebook and generation script.
 6. Chosen exercises and solutions.
 
+## Execution status (2026-11-30)
+
+- Goals 1 and 2 are implemented on `eaf-upgrade-2026` / `solutions-2026`, and the lesson pages on `gh-pages-eaf-2026`.
+- The single execution round failed before any notebook code ran: the Jupyter kernel died at start-up in the mirror image,
+  in all notebooks. The suspected cause is the host environment leaking into the container (`PYTHONPATH` points at the CRAB client).
+  The run script now uses `apptainer exec --cleanenv` and a private `JUPYTER_RUNTIME_DIR`.
+  **A re-run needs human approval.**
+- Static checks pass: every code cell parses, and the student notebooks regenerate identically from `solutions/`.
+
 ## Human to-dos
 
 - Copy the course data to `/store/user/cmsdas/2026/long_exercises/MDS/`.
