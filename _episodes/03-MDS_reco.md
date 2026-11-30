@@ -144,6 +144,12 @@ In this part, we will make a plot of MDS efficiency as a function LLP decay posi
 > For this part, continue to the section `MDS reconstruction efficiency for signal` to calculate the MDS reconstruction efficiency with respect to the LLP decay position.
 {: .checklist}
 
+> ## New exercise (3.4, pending approval)
+>
+> At the end of the notebook, measure the efficiency vs LLP energy and as a 2D map in the (|z|, r) plane of the decay vertex. This is the form in which CMS publishes the efficiency for reinterpretation.
+{: .challenge}
+
+
 
 > ## Discussion 3.3
 >

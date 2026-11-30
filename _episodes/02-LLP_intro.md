@@ -21,14 +21,9 @@ keypoints:
 
 > ## After following the instructions in the setup:
 >
-> ~~~
-> cd <YOUR WORKING DIRECTORY>/CMSSW_14_1_0_pre4/src/MDS_CMSDAS
-> source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-el9-gcc11-opt/setup.sh
-> jupyter notebook --no-browser --port=8888 --ip 127.0.0.1
-> ~~~
-> {: .language-bash}
->
-> This will open a jupyter notebook tree with various notebooks. 
+> In JupyterLab on EAF, browse to `nobackup/cmsdas/CMSSW_14_1_0_pre4/src/MDS_CMSDAS/scripts/` and open the notebooks there
+> with the default Python 3 kernel.
+> If you use the [backup setup]({{ page.root }}{% link setup.md %}#backup-jupyter-on-the-cmslpc-node) on cmslpc, start the jupyter server as described there.
 {: .callout}
 
 ## Particle lifetime
@@ -46,6 +41,12 @@ In this exercise, we will plot the particle proper decay length, from the genera
 >
 > For this part, open the notebook called `LLP_lifetimes.ipynb` and run `Ex0` and `Ex1` to calculate and plot the LLP proper decay length and perform exponential fit.
 {: .checklist}
+
+> ## New exercise (2.2, Ex1b, pending approval)
+>
+> Compute the LLP boost $\beta\gamma = p/m$ from the four-momentum and compare it with the expectation for a Higgs decaying at rest.
+{: .challenge}
+
 
 
 > ## Discussion 2.1
@@ -68,6 +69,12 @@ In this exercise, we will go through how to reweight the particle lifetimes.
 > For this part, open the notebook called `LLP_lifetimes.ipynb`.
 > Run `Ex2` to reweight the particle lifetimes and plot the proper decay length distribution before and after reweighting to verify the reweighting is done properly.
 {: .checklist}
+
+> ## New exercise (2.5, Ex2b, pending approval)
+>
+> Reweight the 1 m and 10 m samples to 0.1 m and compute the effective sample size $N_{eff} = (\sum w)^2/\sum w^2$. This answers Discussion 2.2.
+{: .challenge}
+
 
 
 > ## Discussion 2.2
@@ -93,6 +100,11 @@ You will calculate the probability of LLP decaying in the endcap muon detectors 
 Then you will call the reweighting function that you've written in the previous exercise to calculate the probability, which we call geometric acceptance, for other intermediate proper decay lengths.
 
 Finally, you will plot the geometric acceptance with respect to the LLP mean proper decay lengths.
+
+> ## New exercise (2.7, Ex3b, pending approval)
+>
+> Compute the acceptance from the LLP direction and boost alone, $p = e^{-L_1/\beta\gamma c\tau} - e^{-L_2/\beta\gamma c\tau}$, and find the $c\tau$ where it peaks.
+{: .challenge}
 
 > ## Discussion 2.3
 > Do you understand the shape of the geometric acceptance vs. LLP mean proper decay lengths plot?

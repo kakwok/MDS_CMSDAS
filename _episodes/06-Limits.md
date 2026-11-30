@@ -118,6 +118,12 @@ In this exercise, we will use the limits that were saved in ROOT files produced 
 > For this part, open the notebook called `limitPlot.ipynb` to plot the expected and observed limits. See if the limit agrees with the one showed on slide 25 of the introduction slides.
 {: .checklist}
 
+> ## New exercise (6.2 and 6.4, pending approval)
+>
+> Compute a counting CL$_s$ limit by hand with scipy and compare it with Combine; then show that the limit curve is the inverse of the signal yield in bin A.
+{: .challenge}
+
+
 
 
 > ## Discussion 6.1

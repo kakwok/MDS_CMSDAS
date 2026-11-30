@@ -58,6 +58,12 @@ To validate this assumption and the only background sources are from pileup inte
 > For this part, open the notebook called `ABCD_validation.ipynb` and define the OOT control region and perform the validation test by scanning both $N_{\text{hits}}$ and $\Delta\phi\text{(cluster, MET)}$ thresholds.
 {: .checklist}
 
+> ## New exercise (5.3 and 5.4, pending approval)
+>
+> Plot the closure pull of the ABCD scans, and inject signal into bins B, C, D to measure the bias of the background prediction (signal contamination).
+{: .challenge}
+
+
 
 > ## Discussion 5.1
 >

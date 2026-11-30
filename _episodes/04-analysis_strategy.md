@@ -65,6 +65,12 @@ This results in the following event topology for signals:
 > The typical trigger efficiency for signals is around 1%
 {: .checklist}
 
+> ## New exercise (4.2, pending approval)
+>
+> Make a 2D plot of MET vs the generated Higgs pT and compute the fraction of events with an ISR jet, to see where the MET comes from.
+{: .challenge}
+
+
 ## Event selections
 
 The event selections for this search are kept at minimal to be as model independent as possible.
@@ -151,6 +157,12 @@ To verify this, you will plot the cluster time for signal and background in this
 >
 > For this part, open the notebook called `analysis_strategy.ipynb` and run `Ex4` to plot the cluster time.
 {: .checklist}
+
+> ## New exercise (4.5, Ex4b, pending approval)
+>
+> Predict the arrival delay of a slow LLP, $\Delta t = L/\beta c - L/c$, and compare it with the signal cluster time.
+{: .challenge}
+
 
 
 > ## Discussion 4.4
