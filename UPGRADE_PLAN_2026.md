@@ -60,10 +60,23 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
 - **Data paths:** one `lib/config.py` holding
   `root://cmseos.fnal.gov//store/user/cmsdas/2026/long_exercises/MDS/`. This
   fixes the current 2024/2025 path mix. The data copy to the 2026 area is done
-  by a human.
-- **Setup page (gh-pages):** rewrite for EAF. It covers JupyterHub login and
-  image choice, the EAF terminal for the uscms area and Combine, and xrootd
-  access. A short `SETUP_EAF.md` is also added to this repo.
+  by a human. The xrootd URL works from both EAF and the LPC node. One
+  commented line next to it gives the EOS FUSE path for the Jupyter backup:
+  ```python
+  # Jupyter on the cmslpc node (backup setup): EOS FUSE mount
+  # DATA_PATH = "/eos/uscms/store/user/cmsdas/2026/long_exercises/MDS/"
+  ```
+- **Setup page (gh-pages):** EAF is the primary setup. It covers JupyterHub
+  login and image choice, the EAF terminal for the uscms area and Combine, and
+  xrootd access. A short `SETUP_EAF.md` is also added to this repo.
+- **Backup setup (kept):** the current Jupyter-on-cmslpc instructions stay as
+  a "Backup: Jupyter on the cmslpc node" section on the setup page. That is
+  the ssh tunnel, `cmsrel` and `jupyter notebook --no-browser`, plus the EOS
+  path line above. The LCG view moves from `LCG_105` to `LCG_110`:
+  `LCG_105` has coffea 0.7.21 and awkward 1.x, which can't run the new
+  notebooks. `LCG_110` has coffea 2026.5.0, awkward 2.9.0, hist 2.10.1 and
+  mplhep 1.1.0. This path only gets an import check, not the full execution
+  round.
 - **coffea:** `NanoEventsFactory.from_root(..., mode="virtual")` (the default
   in coffea 2026) for interactive cells. Where many files are looped
   (datacard yields, HNL mass grid), use `processor.Runner` with
