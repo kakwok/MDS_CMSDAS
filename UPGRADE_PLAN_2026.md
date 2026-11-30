@@ -79,7 +79,9 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
 
 1. Scan the `master` notebooks and write a proposal table: chapter, cell, what
    is masked or added, physics concept, difficulty.
-2. A human chooses from the table.
+   The table is in [EXERCISE_PROPOSALS_2026.md](EXERCISE_PROPOSALS_2026.md).
+2. A human chooses from the table. The new lead contact reviews it, and all
+   new (N) cells need approval.
 3. Implement the choices. Student cells get `# TODO` / `...` with a physics
    prompt. The full code goes in `solutions/` on `solutions-2026`.
 
