@@ -29,12 +29,12 @@ Positive ions move away from the wire and towards the copper cathode, also induc
 
 Because the strips and the wires are perpendicular, we get two position coordinates for each passing particle.
 
-> ## Figure 3.1
+> ## Figure 4.1
 > <img src="{{ page.root }}/fig/CSC_chamber.png" alt="" style="width: 400px;"/>
 > Illustration of a CSC chamber.
 {: .callout}
 
-> ## Discussion 3.1 :rechits
+> ## Discussion 4.1 :rechits
 >
 > Can you think of some of the properties of a rechit?
 > 
@@ -57,7 +57,7 @@ Because the strips and the wires are perpendicular, we get two position coordina
 ### How are CSC chambers arranged?
 
 CSC chambers are arranged into 4 different stations, interleaved with the steel of the flux-return yoke.
-> ## Figure 3.2
+> ## Figure 4.2
 > <img src="{{ page.root }}/fig/MuonSystem.png" alt="" style="width: 600px;"/>
 > Illustration of CMS Muon System.
 {: .callout}
@@ -78,7 +78,7 @@ For clustering MDS, the rechits are the input points and we are clustering in th
 
 We choose `minPts = 50, dR = 0.2`. `minPts = 50` because it's more than 2x of the typical number of hits created by a muon in CSC(< 24 hits).
 
-> ## Figure 3.3
+> ## Figure 4.3
 > <img src="{{ page.root }}/fig/DBSCAN-Illustration.png" alt="" style="width: 400px;"/>
 > Illustration of DBSCAN algorithm.
 > In this diagram, minPts = 4. 
@@ -118,7 +118,7 @@ Cluster properties are computed from **constituent** rechits. Here are the descr
 {: .challenge}
 
 
-> ## Discussion 3.2: cluster properties 
+> ## Discussion 4.2: cluster properties 
 >
 > Which variables can be used to distinguish between signal and background? 
 > 
@@ -144,14 +144,14 @@ In this part, we will make a plot of MDS efficiency as a function LLP decay posi
 > For this part, continue to the section `MDS reconstruction efficiency for signal` to calculate the MDS reconstruction efficiency with respect to the LLP decay position.
 {: .checklist}
 
-> ## New exercise (3.4, pending approval)
+> ## New exercise (4.4, pending approval)
 >
 > At the end of the notebook, measure the efficiency vs LLP energy and as a 2D map in the (|z|, r) plane of the decay vertex. This is the form in which CMS publishes the efficiency for reinterpretation.
 {: .challenge}
 
 
 
-> ## Discussion 3.3
+> ## Discussion 4.3
 >
 > Why does the efficiency drops off at the two ends of the muon detectors?
 > 

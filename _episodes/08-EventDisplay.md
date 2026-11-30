@@ -55,7 +55,7 @@ Create a new directory in your personal [cernbox](https://cernbox.cern.ch). You 
 Once the file is in cernbox and you have given cms-vis-access viewer permission, you can view the event by going to [cmsShow](https://fireworks.cern.ch)
 
 You will now see a graphical interface like this:
-> ## Figure 5.1
+> ## Figure 8.1
 > <img src="../fig/event_display_web.png" alt="" style="width: 600px;"/>
 > Event display of a signal event from cmsShow.
 {: .callout}

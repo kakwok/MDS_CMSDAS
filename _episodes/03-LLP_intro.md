@@ -42,14 +42,14 @@ In this exercise, we will plot the particle proper decay length, from the genera
 > For this part, open the notebook called `LLP_lifetimes.ipynb` and run `Ex0` and `Ex1` to calculate and plot the LLP proper decay length and perform exponential fit.
 {: .checklist}
 
-> ## New exercise (2.2, Ex1b, pending approval)
+> ## New exercise (3.2, Ex1b, pending approval)
 >
 > Compute the LLP boost $\beta\gamma = p/m$ from the four-momentum and compare it with the expectation for a Higgs decaying at rest.
 {: .challenge}
 
 
 
-> ## Discussion 2.1
+> ## Discussion 3.1
 >
 > Are you able to extract the LLP proper decay length from the exponential fit? 
 > Does it agree with the expectation?
@@ -70,14 +70,14 @@ In this exercise, we will go through how to reweight the particle lifetimes.
 > Run `Ex2` to reweight the particle lifetimes and plot the proper decay length distribution before and after reweighting to verify the reweighting is done properly.
 {: .checklist}
 
-> ## New exercise (2.5, Ex2b, pending approval)
+> ## New exercise (3.5, Ex2b, pending approval)
 >
-> Reweight the 1 m and 10 m samples to 0.1 m and compute the effective sample size $N_{eff} = (\sum w)^2/\sum w^2$. This answers Discussion 2.2.
+> Reweight the 1 m and 10 m samples to 0.1 m and compute the effective sample size $N_{eff} = (\sum w)^2/\sum w^2$. This answers Discussion 3.2.
 {: .challenge}
 
 
 
-> ## Discussion 2.2
+> ## Discussion 3.2
 >
 > Why do we reweight from a larger lifetime to a smaller lifetime? 
 > What happens when we do the opposite (reweight from smaller lifetime to larger lifetime)?
@@ -101,12 +101,12 @@ Then you will call the reweighting function that you've written in the previous 
 
 Finally, you will plot the geometric acceptance with respect to the LLP mean proper decay lengths.
 
-> ## New exercise (2.7, Ex3b, pending approval)
+> ## New exercise (3.7, Ex3b, pending approval)
 >
 > Compute the acceptance from the LLP direction and boost alone, $p = e^{-L_1/\beta\gamma c\tau} - e^{-L_2/\beta\gamma c\tau}$, and find the $c\tau$ where it peaks.
 {: .challenge}
 
-> ## Discussion 2.3
+> ## Discussion 3.3
 > Do you understand the shape of the geometric acceptance vs. LLP mean proper decay lengths plot?
 > 
 > Why is the peak at 2m, much smaller than the distance between the muon detectors and the interaction point?

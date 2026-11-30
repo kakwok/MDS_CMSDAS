@@ -25,7 +25,7 @@ We choose this model because its one of the more difficult model probe at the LH
 This model is also used commonly across many CMS physics searches for sensitivity comparison
 
 
-> ## Figure 4.1
+> ## Figure 5.1
 > <img src="../fig/twinhiggs.png" alt="" style="width: 400px;"/>
 > Feynman diagram of the higgs portal model, where a pair of LLPs (S) are produced from the Higgs and the LLPs can decay to fermions.
 {: .callout}
@@ -45,7 +45,7 @@ As a result, in order for signal events to pass the large MET trigger
 
 This results in the following event topology for signals:
 
-> ## Figure 4.2
+> ## Figure 5.2
 > <img src="../fig/trigger.png" alt="" style="width: 600px;"/>
 > Diagram demonstrating the signal topology.
 > The Higgs is recoiled against an ISR (Initial-State Radiation) jet in a back-to-back configuration.
@@ -65,7 +65,7 @@ This results in the following event topology for signals:
 > The typical trigger efficiency for signals is around 1%
 {: .checklist}
 
-> ## New exercise (4.2, pending approval)
+> ## New exercise (5.2, pending approval)
 >
 > Make a 2D plot of MET vs the generated Higgs pT and compute the fraction of events with an ISR jet, to see where the MET comes from.
 {: .challenge}
@@ -102,7 +102,7 @@ In this exercise you will plot the two variables for signal and background and a
 {: .checklist}
 
 
-> ## Discussion 4.1
+> ## Discussion 5.1
 >
 > Does the shape make sense to you? Why does signal has small values and background has larger values? The analysis apply a cut of `cscRechitClusterJetVetoPt<10` and `cscRechitClusterMuonVetoPt<20`, do you agree with these selections?
 {: .discussion}
@@ -121,7 +121,7 @@ In this exercise you will plot the number of ME11/ME12 hits in clusters for sign
 {: .checklist}
 
 
-> ## Discussion 4.2
+> ## Discussion 5.2
 >
 > Does the shape make sense to you? Why does signal has small values and background has larger values? The analysis requires clusters to have no hits in ME11 and ME12, does you agree with the selection?
 > 
@@ -141,7 +141,7 @@ In this exercise you will plot the cluster $\eta$ for signal and background and 
 {: .checklist}
 
 
-> ## Discussion 4.3
+> ## Discussion 5.3
 >
 > Does the shape make sense to you? The analysis requires clusters to have $ \| \eta \| < 2$, does you agree with the selection?
 > 
@@ -158,20 +158,20 @@ To verify this, you will plot the cluster time for signal and background in this
 > For this part, open the notebook called `analysis_strategy.ipynb` and run `Ex4` to plot the cluster time.
 {: .checklist}
 
-> ## New exercise (4.5, Ex4b, pending approval)
+> ## New exercise (5.5, Ex4b, pending approval)
 >
 > Predict the arrival delay of a slow LLP, $\Delta t = L/\beta c - L/c$, and compare it with the signal cluster time.
 {: .challenge}
 
 
 
-> ## Discussion 4.4
+> ## Discussion 5.4
 >
 > Does the shape make sense to you? Why is data spaced at 25 ns?
 > 
 {: .discussion}
 
-> ## Discussion 4.5
+> ## Discussion 5.5
 >
 > Does the data distribution change with and without the vetoes applied? If it does, do you know why?
 > 
@@ -194,13 +194,13 @@ In this exercise, we will just plot the distributions of the two variables, to u
 
 
 
-> ## Question 4.1
+> ## Question 5.1
 >
 > Why does the $\Delta\phi\text{(cluster, MET)}$ peak at 0 for signal, but flat for background distribution?
 {: .challenge}
 
-> ## Solution 4.1
-> For signal, the cluster corresponds to the LLP direction and MET corresponds to the higgs direction, so the two objects are aligned as you can see from Figure 4.2.
+> ## Solution 5.1
+> For signal, the cluster corresponds to the LLP direction and MET corresponds to the higgs direction, so the two objects are aligned as you can see from Figure 5.2.
 > 
 > For background, clusters are produced from underlying events, while MET is calculated from primary event, so the two objects are independent.
 > 
@@ -209,7 +209,7 @@ In this exercise, we will just plot the distributions of the two variables, to u
 > This independence is a key property that we will make use of in the next episode to develop the background estimation method.
 {: .solution}
 
-> ## Discussion 4.7
+> ## Discussion 5.7
 >
 > In the analysis, we apply a selection requiring the $N_{\text{hits}}>130$ and  $\| \Delta\phi\text{(cluster, MET)}\| < 0.75$. Do you agree with the selections?
 > 

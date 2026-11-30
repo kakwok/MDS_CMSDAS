@@ -18,7 +18,7 @@ keypoints:
 As you've seen in the previous exercise, the main background is from clusters produced in pilup interactions.
 To estimate the background, we use a fully data-driven background estimation method, the ABCD method, that make use of two independent variables for background: $N_{\text{hits}}$ and $\Delta\phi\text{(cluster, MET)}$.
 
-The ABCD plane is illustrated in Figure 5.1, where bin A is the signal-enhanced region, with large values of $N_{\text{hits}}$ and small values of $\Delta\phi\text{(cluster, MET)}$.
+The ABCD plane is illustrated in Figure 6.1, where bin A is the signal-enhanced region, with large values of $N_{\text{hits}}$ and small values of $\Delta\phi\text{(cluster, MET)}$.
 The estimation of the number of events in each bin is expressed by:
 
 
@@ -41,7 +41,7 @@ where:
 * $c_1$ is the ratio between background in B and C; $c_2$ is the ratio between background in D and C; Both c1 and c2 are essentially interpreted as nuisance parameters that are unconstrained in the fit.
 * BkgC is the number of background events in bin C
 
-> ## Figure 5.1
+> ## Figure 6.1
 > <img src="../fig/abcd.png" alt="" style="width: 600px;"/>
 > Diagram of the ABCD plane, where bin A is the signal region, $c_1$ is the ratio between background in B and C, and $c_2$ is the ratio between background in D and C.
 {: .callout}
@@ -58,14 +58,14 @@ To validate this assumption and the only background sources are from pileup inte
 > For this part, open the notebook called `ABCD_validation.ipynb` and define the OOT control region and perform the validation test by scanning both $N_{\text{hits}}$ and $\Delta\phi\text{(cluster, MET)}$ thresholds.
 {: .checklist}
 
-> ## New exercise (5.3 and 5.4, pending approval)
+> ## New exercise (6.3 and 6.4, pending approval)
 >
 > Plot the closure pull of the ABCD scans, and inject signal into bins B, C, D to measure the bias of the background prediction (signal contamination).
 {: .challenge}
 
 
 
-> ## Discussion 5.1
+> ## Discussion 6.1
 >
 > Does the prediction agree with the observation?
 > 

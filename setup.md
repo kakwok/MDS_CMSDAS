@@ -45,7 +45,7 @@ cd MDS_CMSDAS
 ~~~
 {: .language-bash}
 
-Combine is installed later, in the [statistics episode]({{ page.root }}{% link _episodes/06-Limits.md %}).
+Combine is installed later, in the [statistics episode]({{ page.root }}{% link _episodes/07-Limits.md %}).
 
 ## 3. Grid proxy for EOS access (EAF terminal)
 

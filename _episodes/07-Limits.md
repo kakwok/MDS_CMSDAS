@@ -26,17 +26,17 @@ In this exercise, we will walk you through to apply all the signal region select
 {: .checklist}
 
 
-> ## Discussion 6.1
+> ## Discussion 7.1
 >
 > Do you understand the example datacards? Where is the ABCD relationship constrained for background?
 > 
 {: .discussion}
 
-> ## Question 6.1
+> ## Question 7.1
 > Do you know what does the rateParam `norm` do and why do we add the rateParam to change the normalization of the signal yield?
 {: .challenge}
 
-> ## Solution 6.1
+> ## Solution 7.1
 > The rateParam in principle can shift the normalization of the signal yield if its allowed to float during the fit.
 > However, we will freeze the rateParam when we run Combine by adding arguments `--freezeParameters norm --setParameters norm=0.001`
 > The reason we add a rateParam and scale the signal is because the signal yield varies from O(1) to O(1000) for signals with different LLP lifetimes.
@@ -118,7 +118,7 @@ In this exercise, we will use the limits that were saved in ROOT files produced 
 > For this part, open the notebook called `limitPlot.ipynb` to plot the expected and observed limits. See if the limit agrees with the one showed on slide 25 of the introduction slides.
 {: .checklist}
 
-> ## New exercise (6.2 and 6.4, pending approval)
+> ## New exercise (7.2 and 7.4, pending approval)
 >
 > Compute a counting CL$_s$ limit by hand with scipy and compare it with Combine; then show that the limit curve is the inverse of the signal yield in bin A.
 {: .challenge}
@@ -126,7 +126,7 @@ In this exercise, we will use the limits that were saved in ROOT files produced 
 
 
 
-> ## Discussion 6.1
+> ## Discussion 7.1
 >
 > Did you expect the shape of the limit to look like this? Why does the sensitivity decreases for very long or very short lifetimes?
 > 
