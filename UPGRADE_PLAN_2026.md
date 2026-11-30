@@ -71,7 +71,9 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
   ```
 - **Setup page (gh-pages):** EAF is the primary setup. It covers JupyterHub
   login and image choice, the EAF terminal for the uscms area and Combine, and
-  xrootd access. A short `SETUP_EAF.md` is also added to this repo.
+  xrootd access. First-time gotchas: link the uscms work area
+  (`ln -s /uscms_data/d3/$USER ~/uscmswork`), and set up a grid proxy for EOS
+  (certificate in `~/.globus`, then `voms-proxy-init --valid 192:00 -voms cms`). A short `SETUP_EAF.md` is also added to this repo.
 - **Backup setup (kept):** the current Jupyter-on-cmslpc instructions stay as
   a "Backup: Jupyter on the cmslpc node" section on the setup page. That is
   the ssh tunnel, `cmsrel` and `jupyter notebook --no-browser`, plus the EOS
