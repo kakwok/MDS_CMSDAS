@@ -22,17 +22,15 @@ If EAF is not available, use the [backup setup](#backup-jupyter-on-the-cmslpc-no
 
 ## 2. Prepare your working area (EAF terminal)
 
-Your EAF home directory is separate from your cmslpc home. Work in your LPC `nobackup` area, which is mounted on EAF,
-and link it into your EAF home so that it shows up in the JupyterLab file browser:
+Your EAF home directory is separate from your cmslpc home. Work in your uscms work area (`/uscms_data/d3/$USER`),
+which is mounted on EAF. The first time, link it into your EAF home so that it shows up in the JupyterLab file browser:
 
 ~~~
-ln -s /uscms_data/d3/$USER ~/nobackup   # only once
-cd ~/nobackup
+ln -s /uscms_data/d3/$USER ~/uscmswork   # first time only
+cd ~/uscmswork
 mkdir -p cmsdas && cd cmsdas
 ~~~
 {: .language-bash}
-
-<!-- TODO(verify on EAF): mount point of the LPC nobackup area (/uscms_data/d3/$USER) in the EAF image. -->
 
 Set up CMSSW (only needed for Combine in the statistics episode) and clone the exercise repository:
 
@@ -49,9 +47,36 @@ cd MDS_CMSDAS
 
 Combine is installed later, in the [statistics episode]({{ page.root }}{% link _episodes/06-Limits.md %}).
 
-## 3. Check the environment
+## 3. Grid proxy for EOS access (EAF terminal)
 
-Open `scripts/LLP_lifetimes.ipynb` from the JupyterLab file browser (`nobackup/cmsdas/CMSSW_14_1_0_pre4/src/MDS_CMSDAS/scripts/`)
+The notebooks read their input files from EOS through xrootd, which needs a grid proxy.
+
+The first time, put your grid certificate in `~/.globus`. Upload your certificate file (here `mycert.p12`) to your EAF home
+with the JupyterLab file browser, then:
+
+~~~
+mkdir -p ~/.globus && mv ~/mycert.p12 ~/.globus/ && cd ~/.globus
+rm -f usercert.pem userkey.pem
+openssl pkcs12 -in mycert.p12 -clcerts -nokeys -out usercert.pem
+openssl pkcs12 -in mycert.p12 -nocerts -out userkey.pem
+chmod 400 userkey.pem usercert.pem
+~~~
+{: .language-bash}
+
+Then start a proxy. Do this at the start of each session, or whenever the proxy has expired (it is valid for 192 hours):
+
+~~~
+voms-proxy-init --valid 192:00 -voms cms
+voms-proxy-info   # check the time left
+~~~
+{: .language-bash}
+
+If a notebook fails to open a `root://cmseos.fnal.gov//...` file with an authentication or permission error,
+renew the proxy and restart the kernel.
+
+## 4. Check the environment
+
+Open `scripts/LLP_lifetimes.ipynb` from the JupyterLab file browser (`uscmswork/cmsdas/CMSSW_14_1_0_pre4/src/MDS_CMSDAS/scripts/`)
 with the default **Python 3** kernel. In a new cell, check the key packages:
 
 ~~~

@@ -21,7 +21,7 @@ keypoints:
 
 > ## After following the instructions in the setup:
 >
-> In JupyterLab on EAF, browse to `nobackup/cmsdas/CMSSW_14_1_0_pre4/src/MDS_CMSDAS/scripts/` and open the notebooks there
+> In JupyterLab on EAF, browse to `uscmswork/cmsdas/CMSSW_14_1_0_pre4/src/MDS_CMSDAS/scripts/` and open the notebooks there
 > with the default Python 3 kernel.
 > If you use the [backup setup]({{ page.root }}{% link setup.md %}#backup-jupyter-on-the-cmslpc-node) on cmslpc, start the jupyter server as described there.
 {: .callout}
