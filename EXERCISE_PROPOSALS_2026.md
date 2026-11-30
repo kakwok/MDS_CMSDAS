@@ -3,7 +3,7 @@
 This is Goal 2 of [UPGRADE_PLAN_2026.md](UPGRADE_PLAN_2026.md). The proposals
 come from the `master` notebooks, read on 2026-11-30.
 
-**Reviewer:** tick `[x]` to approve or strike out to reject. Add comments
+**Reviewer:** Alex Albert (lead contact). Tick `[x]` to approve or strike out to reject. Add comments
 inline. Nothing in this file is implemented until it is approved.
 
 ## Legend

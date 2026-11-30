@@ -3,6 +3,9 @@
 Agreed design for upgrading the MDS long exercise. Decisions were settled in a
 design review on 2026-11-30.
 
+**Lead contact:** Alex Albert. Reviews and approves exercise proposals and
+human-approval steps.
+
 ## Goals
 
 1. **Improve instructions and modernize code.** Move from Jupyter on the LPC
@@ -106,8 +109,8 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
 1. Scan the `master` notebooks and write a proposal table: chapter, cell, what
    is masked or added, physics concept, difficulty.
    The table is in [EXERCISE_PROPOSALS_2026.md](EXERCISE_PROPOSALS_2026.md).
-2. A human chooses from the table. The new lead contact reviews it, and all
-   new (N) cells need approval.
+2. A human chooses from the table. The lead contact (Alex Albert) reviews it,
+   and all new (N) cells need approval.
 3. Implement the choices. Student cells get `# TODO` / `...` with a physics
    prompt. The full code goes in `solutions/` on `solutions-2026`.
 
