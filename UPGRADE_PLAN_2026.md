@@ -77,6 +77,19 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
   notebooks. `LCG_110` has coffea 2026.5.0, awkward 2.9.0, hist 2.10.1 and
   mplhep 1.1.0. This path only gets an import check, not the full execution
   round.
+- **Package chain (required in every notebook):**
+
+  | Step | Package | Replaces |
+  |---|---|---|
+  | Event processing | **coffea 2026** (NanoEvents and awkward; `processor` where files are looped) | `uproot.open(...)[tree][branch].array()` loops |
+  | Histogramming | **hist** | `coffea.hist`, ROOT `TH1/TH2/TEfficiency/TGraph`, ad hoc `np.histogram` |
+  | Plotting | **mplhep** (`histplot`, `hist2dplot`, `mplhep.style.CMS`, `mplhep.cms.label`) on matplotlib | `TCanvas`, `tdrstyle`, raw `plt.hist` |
+
+  Supporting pieces:
+  - fits with `scipy.optimize.curve_fit` on `hist` bin values and errors;
+  - efficiency uncertainties with `hist.intervals.ratio_uncertainty(..., uncertainty_type="efficiency")` (Clopper-Pearson);
+  - plain uproot is used only for the Combine output trees (`limit`), which
+    are not events.
 - **coffea:** `NanoEventsFactory.from_root(..., mode="virtual")` (the default
   in coffea 2026) for interactive cells. Where many files are looped
   (datacard yields, HNL mass grid), use `processor.Runner` with
