@@ -5,9 +5,12 @@ Usage (from the repo root, on the solutions branch):
     python3 tools/make_student_notebooks.py solutions/ scripts/
 
 Conventions in the solution notebooks:
-  * Code between "# BEGIN SOLUTION" and "# END SOLUTION" lines is replaced by a TODO.
-    Text after "BEGIN SOLUTION" becomes the TODO hint, e.g. "# BEGIN SOLUTION: fit an exponential".
-  * Cells tagged "solution" (e.g. written answers to questions) are dropped.
+  * Code that students write is between the lines
+        # ✏️ ==== STUDENT CODE: <hint> ====
+        # ✏️ ==== END STUDENT CODE ====
+    and is replaced by "# TODO: <hint>" and "...".
+    The older form "# BEGIN SOLUTION: <hint>" / "# END SOLUTION" is still accepted.
+  * Cells tagged "solution" (written answers, the exercise summary at the top) are dropped.
   * All outputs and execution counts are cleared.
 Cells tagged "new-exercise" / "pending-approval" are kept as they are.
 """
@@ -16,8 +19,8 @@ import pathlib
 import re
 import sys
 
-BEGIN = re.compile(r"^(\s*)# BEGIN SOLUTION:?\s*(.*)$")
-END = re.compile(r"^\s*# END SOLUTION\s*$")
+BEGIN = re.compile(r"^(\s*)# (?:✏️ ==== STUDENT CODE|BEGIN SOLUTION):?\s*(.*?)\s*(?:====)?$")
+END = re.compile(r"^\s*# (?:✏️ ==== END STUDENT CODE ====|END SOLUTION)\s*$")
 
 
 def mask_source(lines):
@@ -43,7 +46,7 @@ def mask_source(lines):
 
 
 def convert(src, dst):
-    nb = json.loads(src.read_text())
+    nb = json.loads(src.read_text(encoding="utf-8"))
     cells = []
     for cell in nb["cells"]:
         if "solution" in cell.get("metadata", {}).get("tags", []):
@@ -54,7 +57,7 @@ def convert(src, dst):
             cell["execution_count"] = None
         cells.append(cell)
     nb["cells"] = cells
-    dst.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n")
+    dst.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
