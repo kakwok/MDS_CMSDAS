@@ -7,7 +7,7 @@ questions:
 - "How do we select clusters and events without looping over them?"
 objectives:
 - "Open an ntuple with coffea and tell event-level from cluster-level (jagged) arrays"
-- "Read an awkward array as a tree: event, object, pair"
+- "Read an awkward array as a tree: event, object (and pair)"
 - "Build cluster and event selections with masks, and keep them aligned"
 - "Go from a selection to one number per event (the leading cluster) and to numpy"
 - "Run the same selection on a signal sample and plot a weighted histogram with hist and mplhep"
@@ -16,8 +16,26 @@ keypoints:
 - "A selection is a mask: a comparison gives True/False with the same shape as the array, and array[mask] keeps the True entries"
 - "ak.sum(mask, axis=1) turns a cluster mask into a count per event, and so into an event mask"
 - "After an event selection, the cluster mask must be event-masked too, so that both have the same events"
-- "In simulation, a yield is a sum of event weights; the weights get the same event selection"
+- "An event weight is a cross-section weight (constant for a sample) times corrections (different for each event); a yield is a sum of weights"
 ---
+## The goal: one histogram
+
+**The end product of this episode is one histogram:** the number of rechits ($N_\text{hits}$) of the leading cluster in signal events
+($H \to SS$, $m_S = 40$ GeV, $c\tau = 1$ m), for this selection:
+
+> - keep the clusters with $|\eta| < 2$ and more than 70 rechits;
+> - keep the events with MET > 200 GeV and at least one such cluster;
+> - take the first selected cluster of each selected event, and fill its $N_\text{hits}$ with the event weight.
+
+The episode introduces the basic technical concepts needed for it, in this order:
+
+| Part of the notebook | Concept | Used for |
+|---|---|---|
+| 1 | loading events with coffea; event-level and cluster-level (jagged) arrays | reading the signal file |
+| 2 | awkward arrays as a tree; masks, techniques 1-7 | the cluster and event selection, the leading cluster |
+| 2 | techniques 8 (preparing to fill a histogram) and 9 (event weights) | filling the histogram |
+| 3 | the same selection on the signal sample; `hist` and `mplhep` | the histogram |
+
 ## Why arrays?
 
 An analysis is a chain of selections: keep the clusters that look like a shower, then keep the events that have such a cluster.
@@ -73,7 +91,7 @@ Part 2 of the notebook uses a toy sample of 3 events with only two cluster varia
 
 ~~~
 met            [250, 180, 320]                      # event-level, GeV
-weight         [0.5, 1.0, 2.0]                      # event-level
+weight         [1000, 1000, 1000]                   # event-level, see technique 9
 clusterNhits   [[160, 80], [], [90, 200, 60]]       # cluster-level
 clusterEta     [[1.2, -2.3], [], [0.9, -1.5, 1.8]]  # cluster-level
 ~~~
@@ -98,7 +116,7 @@ toy.clusterNhits                        index                     value
 {: .output}
 
 An event-level array (`met`, `weight`) has only the first index.
-A **third index** appears for **pairs of objects**; it is shown [at the end of the techniques](#a-third-index-pairs-of-objects).
+A **third index** appears for **pairs of objects**; it is shown [at the end of the episode](#one-more-index-pairs-of-objects).
 
 Below, each technique shows how the arrays change.
 
@@ -227,52 +245,35 @@ ak.flatten([[160], [], [90, 200]])     [160, 90, 200]
 
 ### 9. Event weights
 
-In simulation every event has a weight (in the real samples: event weight × pileup weight × MET scale factor).
+A simulated sample does not have the same number of events as the data. Each simulated event gets a **weight**: the number of real events it stands for.
+- **Cross section** (constant for a sample): with cross section $\sigma$, integrated luminosity $L$ and $N_\text{gen}$ generated events,
+  every event has the weight $w = \sigma L / N_\text{gen}$, so that the sum of the weights is the expected number of events, $\sigma L$.
+- **Corrections** (different for each event): the simulation does not describe the data perfectly, e.g. the number of pileup collisions
+  or the MET trigger efficiency. Each correction is a factor that depends on the event and multiplies the weight.
+
+The toy uses the cross-section weight only: $\sigma = 20$ fb, $L = 150$ fb$^{-1}$ and $N_\text{gen} = 3$, so $w = 1000$ for every event.
 The number of events passing a cut is the **sum of the weights**, `w[mask].sum()`, and a histogram is filled with `weight=w`.
 The weights are event-level, so they get the same event selection as the clusters. Numpy masks work like the awkward ones.
 
 ~~~
 leading Nhits      [160, 90]
-weight[sel_ev]     [0.5, 2.0]
+weight[sel_ev]     [1000, 1000]
 Nhits >= 130       [True, False]
 ~~~
 {: .output}
 
 > ## Exercise: weighted counts
 >
-> Compute the weighted number of selected events, the weighted number with a leading cluster with $N_\text{hits} \geq 130$, and the fraction.
+> Compute the weighted number of selected events, and the weighted number of selected events with a leading cluster with $N_\text{hits} \geq 130$.
 >
 > > ## Solution:
-> > 2.5 events, 0.5 events with $N_\text{hits} \geq 130$, a fraction of 0.2
+> > 2000 events selected, 1000 of them with $N_\text{hits} \geq 130$
 > {: .solution}
 {: .challenge}
 
-### A third index: pairs of objects
-
-Some quantities belong to two objects, e.g. the distance in $\eta$ between two clusters, or between a cluster and a jet.
-`ak.combinations(array, 2)` builds all pairs of objects in each event; the position inside the pair is a third index:
-
-~~~
-pairs = ak.combinations(toy.clusterEta, 2)
-│
-├── event 0                       pairs[0]          one pair
-│   └── pair 0 : (1.2, -2.3)      pairs[0][0]
-│       ├── [0] :  1.2            first member      ← third index
-│       └── [1] : -2.3            second member
-├── event 1 : no pairs            pairs[1]          []
-└── event 2                       pairs[2]          three pairs
-    ├── pair 0 : (0.9, -1.5)
-    ├── pair 1 : (0.9,  1.8)
-    └── pair 2 : (-1.5, 1.8)
-~~~
-{: .output}
-
-`ak.unzip(pairs)` splits them into the first and second members. In this exercise the ntuples already contain the pair quantities
-we need (e.g. `cscRechitClusterJetVetoPt`, from cluster–jet pairs), so there is no exercise on pairs.
-
 ## From a selection to a histogram
 
-In Part 3 of the notebook, **the selection you built on the toy** runs on a signal simulation sample ($H \to SS$, $m_S = 40$ GeV, $c\tau = 1$ m).
+In Part 3 of the notebook, **the selection you built on the toy** runs on the full signal simulation sample ($H \to SS$, $m_S = 40$ GeV, $c\tau = 1$ m).
 The code is the same line by line; only the branch names change:
 
 | toy | ntuple |
@@ -282,7 +283,8 @@ The code is the same line by line; only the branch names change:
 | `clusterEta` | `cscRechitClusterEta` |
 | `weight` | `weight * pileupWeight * metSF` |
 
-The result is a weighted histogram of the leading-cluster $N_\text{hits}$, made with [hist](https://hist.readthedocs.io)
+`weight` is the cross-section weight (normalized to 137 fb$^{-1}$ with BR($H \to SS$) = 1); `pileupWeight` and `metSF` (MET trigger scale factor) are the corrections.
+The result, the end product of the episode, is a weighted histogram of the leading-cluster $N_\text{hits}$, made with [hist](https://hist.readthedocs.io)
 and plotted with [mplhep](https://mplhep.readthedocs.io):
 
 ~~~
@@ -298,5 +300,39 @@ hep.histplot(h, ax=ax, yerr=True, histtype="step")
 The real analysis has more cuts on the clusters and on the events (you will see why in the analysis strategy episode),
 but every one of them is written with the techniques 1-9. From the ABCD episode on, the full selection lives in `lib/analysis.py`,
 and the ABCD notebook shows its code with a table of which technique each line uses.
+
+## One more index: pairs of objects
+
+Some quantities belong to two objects, e.g. the distance in $\eta$ between two clusters, or between a cluster and a jet.
+`ak.combinations(array, 2)` builds all pairs of objects in each event; the position inside the pair is a third index:
+
+~~~
+pairs = ak.combinations(toy.clusterEta, 2)
+│
+├── event 0                       pairs[0]          one pair
+│   └── pair 0 : (1.2, -2.3)      pairs[0][0]
+│       ├── [0] :  1.2            eta1              ← third index
+│       └── [1] : -2.3            eta2
+├── event 1 : no pairs            pairs[1]          []
+└── event 2                       pairs[2]          three pairs
+    ├── pair 0 : (0.9, -1.5)
+    ├── pair 1 : (0.9,  1.8)
+    └── pair 2 : (-1.5, 1.8)
+~~~
+{: .output}
+
+`eta1, eta2 = ak.unzip(pairs)` splits the pairs into their first and second members:
+
+~~~
+eta1      [[1.2], [], [0.9, 0.9, -1.5]]
+eta2      [[-2.3], [], [-1.5, 1.8, 1.8]]
+~~~
+{: .output}
+
+A pair quantity is then computed from them, e.g. `abs(eta1 - eta2)`.
+You rarely build pairs by hand: there are helper functions for object pairs, `ak.combinations` (inside one collection) and
+`ak.cartesian` (across two collections, e.g. cluster–jet) in awkward, and `a.delta_r(b)` and `a.nearest(b)` in coffea for objects with four-vectors.
+In this exercise the ntuples already contain the pair quantities we need (e.g. `cscRechitClusterJetVetoPt`, from cluster–jet pairs),
+so there is no exercise on pairs.
 
 {% include links.md %}
