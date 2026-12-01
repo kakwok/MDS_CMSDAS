@@ -58,6 +58,20 @@ To validate this assumption and the only background sources are from pileup inte
 > For this part, open the notebook called `ABCD_validation.ipynb` and define the OOT control region and perform the validation test by scanning both $N_{\text{hits}}$ and $\Delta\phi\text{(cluster, MET)}$ thresholds.
 {: .checklist}
 
+The selection of this and the following notebooks is in `lib/analysis.py`. The notebook shows its code, written with the masking techniques of the
+[coffea and arrays]({{ page.root }}{% link _episodes/02-coffea_arrays.md %}) episode:
+
+| Code in `lib/analysis.py` | Technique |
+|---|---|
+| `abs(ev.cscRechitClusterEta) < 2.0`, `ev.cscRechitClusterJetVetoPt < 10` | 1. a comparison makes a mask, 2. `abs()` |
+| `sel = sel & (...)`, the loop over `ev[f"cscRechitClusterNRechitChamber{station}"]` | 3. combining masks, branches by name |
+| `cls = ev[sel_ev]` | 4. applying an event mask |
+| `ak.sum(sel_cluster, axis=1) >= 1` | 5. counting per event |
+| `sel_cls = sel_cls[sel_ev]` | 6. keeping masks aligned |
+| `ak.firsts(cls[branch][sel_cls])` | 7. the leading object |
+| `ak.to_numpy(...)` | 8. from awkward to numpy |
+| `[passid]`, `abcd_counts`: `w[hi & ~close].sum()` | 9. masks on numpy arrays, weighted counts |
+
 > ## New exercise (6.3 and 6.4, pending approval)
 >
 > Plot the closure pull of the ABCD scans, and inject signal into bins B, C, D to measure the bias of the background prediction (signal contamination).

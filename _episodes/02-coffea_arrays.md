@@ -9,7 +9,7 @@ objectives:
 - "Open an ntuple with coffea and tell event-level from cluster-level (jagged) arrays"
 - "Build cluster and event selections with masks, and keep them aligned"
 - "Go from a selection to one number per event (the leading cluster) and to numpy"
-- "Be able to read the selection code in lib/analysis.py"
+- "Apply a selection to data and plot the result with hist and mplhep"
 keypoints:
 - "coffea loads a flat ntuple as an array of events; a branch is an event-level (flat) or object-level (jagged) array"
 - "A selection is a mask: a comparison gives True/False with the same shape as the array, and array[mask] keeps the True entries"
@@ -67,28 +67,33 @@ Arrays like the second one are called *jagged*. The [awkward](https://awkward-ar
 
 ## Masking techniques
 
-Part 2 of the notebook uses a toy sample of 3 events. Each event has a MET, a few clusters ($N_\text{hits}$, $\eta$, time, $\Delta\phi$ to the MET,
-hits in ME1/1 and ME1/2) and a few jets ($p_T$). Below, each technique shows how the arrays change.
+Part 2 of the notebook uses a toy sample of 3 events with only two cluster variables:
+
+~~~
+met            [250, 180, 320]                      # event-level, GeV
+weight         [0.5, 1.0, 2.0]                      # event-level
+clusterNhits   [[160, 80], [], [90, 200, 60]]       # cluster-level
+clusterEta     [[1.2, -2.3], [], [0.9, -1.5, 1.8]]  # cluster-level
+~~~
+{: .output}
+
+Below, each technique shows how the arrays change.
 
 ### 1. A comparison makes a mask
 
 The mask has the same shape as the array: one True/False per event, or one per cluster.
 
 ~~~
-met                       [250, 180, 320]
 met > 200                 [True, False, True]
-
-clusterNhits              [[160, 80], [], [90, 200, 60]]
 clusterNhits > 100        [[True, False], [], [False, True, False]]
 ~~~
 {: .output}
 
 ### 2. `abs()` on jagged arrays
 
-The endcaps are on both sides of CMS: cuts on $\eta$ and $\Delta\phi$ use the absolute value. A signed cut lets $\eta = -2.3$ through.
+The endcaps are on both sides of CMS: cuts on $\eta$ use the absolute value. A signed cut lets $\eta = -2.3$ through.
 
 ~~~
-clusterEta                [[1.2, -2.3], [], [0.9, -1.5, 1.8]]
 clusterEta < 2      ✗     [[True, True], [], [True, True, True]]
 abs(clusterEta) < 2 ✓     [[True, False], [], [True, True, True]]
 ~~~
@@ -98,15 +103,12 @@ abs(clusterEta) < 2 ✓     [[True, False], [], [True, True, True]]
 
 `&` (and), `|` (or) and `~` (not) work element by element.
 Put parentheses around each comparison: `&` is evaluated before `<`.
-A long selection is built up step by step with `sel = sel & (...)`.
+A long selection is built up step by step with `sel = sel & (...)`, and a branch can be picked by name, `toy["clusterNhits"]`.
 
 ~~~
-clusterTime               [[3.0, -20.0], [], [1.0, 8.0, -15.0]]
--5 < clusterTime < 12.5   [[True, False], [], [True, True, False]]
-|eta| < 2 & in time       [[True, False], [], [True, True, False]]
-clusterNME11 == 0         [[True, True], [], [True, True, False]]
-clusterNME12 == 0         [[True, False], [], [True, True, True]]
-cluster selection         [[True, False], [], [True, True, False]]
+|eta| < 2                 [[True, False], [], [True, True, True]]
+clusterNhits > 70         [[True, True], [], [True, True, False]]
+cluster selection (&)     [[True, False], [], [True, True, False]]
 ~~~
 {: .output}
 
@@ -126,20 +128,12 @@ clusterNhits[cluster selection]    [[160], [], [90, 200]]
 
 `ak.sum(mask, axis=1)` counts the True entries inside each event. Comparing the count with a number gives an **event** mask.
 
-~~~
-cluster selection                  [[True, False], [], [True, True, False]]
-ak.sum(..., axis=1)                [1, 0, 2]
-ak.sum(..., axis=1) >= 1           [True, False, True]
-~~~
-{: .output}
-
 > ## Exercise: event selection
 >
-> Compute the number of selected clusters and the number of jets with $p_T > 30$ GeV in each event.
-> Then select the events with MET > 200 GeV, at least one jet and at least one selected cluster. Check your answer by hand.
+> Compute the number of selected clusters in each event, and select the events with MET > 200 GeV and at least one selected cluster.
 >
 > > ## Solution:
-> > `n_cls = [1, 0, 2]`, `n_jet = [2, 1, 1]`, `sel_ev = [True, False, True]`
+> > `n_cls = [1, 0, 2]`, `sel_ev = [True, False, True]`
 > {: .solution}
 {: .challenge}
 
@@ -158,7 +152,7 @@ clusterNhits[sel_ev][sel_cls]              error: 2 events vs 3 events
 
 > ## Discussion 2.1: why does the cluster mask need the event mask?
 >
-> In `lib/analysis.py` you will find `cls = ev[sel_ev]` followed by `sel_cls = sel_cls[sel_ev]`. What would go wrong without the second line?
+> What would go wrong if we used `sel_cls` directly on the selected events?
 >
 > > ## Solution:
 > > The cluster mask would still have one entry per *original* event. awkward refuses to apply it because the lengths differ (2 vs 3).
@@ -180,16 +174,16 @@ largest                    [160, None, 200]
 
 > ## Exercise: leading selected cluster
 >
-> For the selected events, compute $N_\text{hits}$ and $|\Delta\phi|$ of the first selected cluster. The answer has one entry per selected event and no `None`.
+> For the selected events, compute $N_\text{hits}$ and $|\eta|$ of the first selected cluster. The answer has one entry per selected event and no `None`.
 >
 > > ## Solution:
-> > `Nhits = [160, 90]`, `|dPhi| = [0.3, 1.5]`
+> > `Nhits = [160, 90]`, `|eta| = [1.2, 0.9]`
 > {: .solution}
 {: .challenge}
 
 ### 8. From awkward to numpy
 
-Histograms, fits and the ABCD counts use flat numpy arrays.
+Histograms, fits and event counts use flat numpy arrays.
 `ak.to_numpy` converts an array with one number per entry; remove the `None`s first (`ak.drop_none`, or the event selection).
 `ak.flatten` puts all clusters of all events in one list.
 
@@ -201,53 +195,47 @@ ak.flatten([[160], [], [90, 200]])     [160, 90, 200]
 
 ### 9. Masks on numpy arrays
 
-The ABCD method splits the events with a cut on $N_\text{hits}$ and a cut on $|\Delta\phi|$.
-In simulation every event has a weight, and the yield in a bin is the sum of the weights.
-
-| | $\vert\Delta\phi\vert < 0.75$ | $\vert\Delta\phi\vert \geq 0.75$ |
-|---|---|---|
-| $N_\text{hits} \geq 130$ | A | B |
-| $N_\text{hits} < 130$ | D | C |
+Numpy masks work the same way on flat arrays.
+In simulation every event has a weight, and the number of events passing a cut is the sum of the weights, `w[mask].sum()`.
+The weights are event-level, so they get the same event selection as the clusters.
 
 ~~~
-nhits         [160, 90, 140, 60, 200]
-dphi          [0.3, 0.2, 1.5, 2.0, 0.5]
-hi = nhits >= 130          [True, False, True, False, True]
-close = dphi < 0.75        [True, True, False, False, True]
-A: hi & close              [True, False, False, False, True]
+leading Nhits      [160, 90]
+weight[sel_ev]     [0.5, 2.0]
+Nhits >= 130       [True, False]
 ~~~
 {: .output}
 
-> ## Exercise: ABCD counts
+> ## Exercise: weighted counts
 >
-> Count the events in A, B, C and D, and the sum of the weights `w = [0.5, 1.0, 2.0, 1.0, 0.5]` in each bin.
+> Compute the weighted number of selected events, the weighted number with a leading cluster with $N_\text{hits} \geq 130$, and the fraction.
 >
 > > ## Solution:
-> > A: 2 events (weight 1.0), B: 1 (2.0), C: 1 (1.0), D: 1 (1.0)
+> > 2.5 events, 0.5 events with $N_\text{hits} \geq 130$, a fraction of 0.2
 > {: .solution}
 {: .challenge}
 
-## Reading `lib/analysis.py`
+## From toy to data: a histogram
 
-At the end of the notebook, the techniques are put together in a small `toy_leading_cluster` function,
-and the source of `lib/analysis.py` is printed next to it. The real selection is written the same way:
+In Part 3 of the notebook, the same selection is applied to 200,000 data events: clusters with $|\eta| < 2$ and $N_\text{hits} > 70$,
+in events with MET > 200 GeV. The result is a histogram of the leading-cluster $N_\text{hits}$, made with
+[hist](https://hist.readthedocs.io) and plotted with [mplhep](https://mplhep.readthedocs.io):
 
-| Code in `lib/analysis.py` | Technique |
-|---|---|
-| `abs(ev.cscRechitClusterEta) < 2.0`, `ev.cscRechitClusterJetVetoPt < 10` | 1, 2 |
-| `sel = sel & (...)`, the loop over `f"cscRechitClusterNRechitChamber{station}"` | 3 |
-| `ak.sum(sel_cluster, axis=1) >= 1` | 5 |
-| `cls = ev[sel_ev]`, `sel_cls = sel_cls[sel_ev]` | 4, 6 |
-| `ak.firsts(cls[branch][sel_cls])` | 7 |
-| `ak.to_numpy(...)`, `[passid]` | 8, 9 |
-| `abcd_counts`: `w[hi & ~close].sum()` | 9 |
+~~~
+h = hist.Hist(hist.axis.Regular(50, 0, 1000, name="nhits", label=r"Leading cluster $N_\text{hits}$"))
+h.fill(nhits=nhits)
+hep.histplot(h, ax=ax, yerr=True, histtype="errorbar")
+~~~
+{: .language-python}
 
-You will meet each of these cuts, and why they are there, in the analysis strategy episode.
-The ABCD notebook prints this code again, with a walk-through of each cut.
-
-> ## Exercise: back to the data
+> ## Exercise: select the data
 >
-> Go back to the exercise at the end of Part 1: count the clusters with more than 100 rechits in each of the 5 data events.
+> Write the cluster mask, the event mask and the numpy array `nhits` of the leading selected cluster, using the branches
+> `cscRechitClusterSize`, `cscRechitClusterEta` and `met`. Then look at the histogram: how steeply does the background fall with $N_\text{hits}$?
 {: .challenge}
+
+The real analysis has more cuts on the clusters and on the events (you will see why in the analysis strategy episode),
+but every one of them is written with the techniques 1-9. From the ABCD episode on, the full selection lives in `lib/analysis.py`,
+and the ABCD notebook shows its code with a table of which technique each line uses.
 
 {% include links.md %}
