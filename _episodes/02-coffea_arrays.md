@@ -7,14 +7,16 @@ questions:
 - "How do we select clusters and events without looping over them?"
 objectives:
 - "Open an ntuple with coffea and tell event-level from cluster-level (jagged) arrays"
+- "Read an awkward array as a tree: event, object, pair"
 - "Build cluster and event selections with masks, and keep them aligned"
 - "Go from a selection to one number per event (the leading cluster) and to numpy"
-- "Apply a selection to data and plot the result with hist and mplhep"
+- "Run the same selection on a signal sample and plot a weighted histogram with hist and mplhep"
 keypoints:
 - "coffea loads a flat ntuple as an array of events; a branch is an event-level (flat) or object-level (jagged) array"
 - "A selection is a mask: a comparison gives True/False with the same shape as the array, and array[mask] keeps the True entries"
 - "ak.sum(mask, axis=1) turns a cluster mask into a count per event, and so into an event mask"
 - "After an event selection, the cluster mask must be event-masked too, so that both have the same events"
+- "In simulation, a yield is a sum of event weights; the weights get the same event selection"
 ---
 ## Why arrays?
 
@@ -77,6 +79,27 @@ clusterEta     [[1.2, -2.3], [], [0.9, -1.5, 1.8]]  # cluster-level
 ~~~
 {: .output}
 
+### What is an awkward array?
+
+An awkward array is a tree. The **first index is the event**, the **second index is the object** in that event (here a cluster):
+
+~~~
+toy.clusterNhits                        index                     value
+│
+├── event 0                             toy.clusterNhits[0]       [160, 80]
+│   ├── cluster 0 : 160                 toy.clusterNhits[0][0]    160
+│   └── cluster 1 :  80                 toy.clusterNhits[0][1]    80
+├── event 1 : no clusters               toy.clusterNhits[1]       []
+└── event 2                             toy.clusterNhits[2]       [90, 200, 60]
+    ├── cluster 0 :  90                 toy.clusterNhits[2][0]    90
+    ├── cluster 1 : 200                 toy.clusterNhits[2][1]    200
+    └── cluster 2 :  60                 toy.clusterNhits[2][2]    60
+~~~
+{: .output}
+
+An event-level array (`met`, `weight`) has only the first index.
+A **third index** appears for **pairs of objects**; it is shown [at the end of the techniques](#a-third-index-pairs-of-objects).
+
 Below, each technique shows how the arrays change.
 
 ### 1. A comparison makes a mask
@@ -112,6 +135,8 @@ cluster selection (&)     [[True, False], [], [True, True, False]]
 ~~~
 {: .output}
 
+The **cluster selection** used from here on, in plain English: *keep the clusters with $|\eta| < 2$ and more than 70 rechits.*
+
 ### 4. Applying a mask
 
 `array[mask]` keeps the True entries.
@@ -130,7 +155,8 @@ clusterNhits[cluster selection]    [[160], [], [90, 200]]
 
 > ## Exercise: event selection
 >
-> Compute the number of selected clusters in each event, and select the events with MET > 200 GeV and at least one selected cluster.
+> The event selection, in plain English: *keep the events with MET > 200 GeV and at least one selected cluster* (a cluster with $|\eta| < 2$ and more than 70 rechits).
+> Compute the number of selected clusters in each event (`n_cls`), and the event mask (`sel_ev`).
 >
 > > ## Solution:
 > > `n_cls = [1, 0, 2]`, `sel_ev = [True, False, True]`
@@ -139,8 +165,13 @@ clusterNhits[cluster selection]    [[160], [], [90, 200]]
 
 ### 6. Keeping masks aligned
 
+We now have two masks, in plain English:
+- `sel_cls` (cluster mask): *this cluster has $|\eta| < 2$ and more than 70 rechits*, for all 3 events;
+- `sel_ev` (event mask): *this event has MET > 200 GeV and at least one such cluster*.
+
 After the event selection there are 2 events, but the cluster mask still has 3.
-Apply the same event mask to the cluster mask before using it:
+Apply the same event mask to the cluster mask before using it.
+`clusterNhits[sel_ev][sel_cls[sel_ev]]` reads: *in the selected events, the $N_\text{hits}$ of the selected clusters.*
 
 ~~~
 sel_cls[sel_ev]                            [[True, False], [True, True, False]]
@@ -174,6 +205,7 @@ largest                    [160, None, 200]
 
 > ## Exercise: leading selected cluster
 >
+> In plain English: *for each selected event, the $N_\text{hits}$ and $|\eta|$ of the first selected cluster.*
 > For the selected events, compute $N_\text{hits}$ and $|\eta|$ of the first selected cluster. The answer has one entry per selected event and no `None`.
 >
 > > ## Solution:
@@ -181,11 +213,11 @@ largest                    [160, None, 200]
 > {: .solution}
 {: .challenge}
 
-### 8. From awkward to numpy
+### 8. Preparing to fill a histogram
 
-Histograms, fits and event counts use flat numpy arrays.
+Histograms (and fits, and event counts) are filled from flat numpy arrays: one number per entry.
 `ak.to_numpy` converts an array with one number per entry; remove the `None`s first (`ak.drop_none`, or the event selection).
-`ak.flatten` puts all clusters of all events in one list.
+`ak.flatten` puts all clusters of all events in one list (to histogram every cluster, not only the leading one).
 
 ~~~
 ak.drop_none([160, None, 90])          [160, 90]
@@ -193,11 +225,11 @@ ak.flatten([[160], [], [90, 200]])     [160, 90, 200]
 ~~~
 {: .output}
 
-### 9. Masks on numpy arrays
+### 9. Event weights
 
-Numpy masks work the same way on flat arrays.
-In simulation every event has a weight, and the number of events passing a cut is the sum of the weights, `w[mask].sum()`.
-The weights are event-level, so they get the same event selection as the clusters.
+In simulation every event has a weight (in the real samples: event weight × pileup weight × MET scale factor).
+The number of events passing a cut is the **sum of the weights**, `w[mask].sum()`, and a histogram is filled with `weight=w`.
+The weights are event-level, so they get the same event selection as the clusters. Numpy masks work like the awkward ones.
 
 ~~~
 leading Nhits      [160, 90]
@@ -215,24 +247,53 @@ Nhits >= 130       [True, False]
 > {: .solution}
 {: .challenge}
 
-## From toy to data: a histogram
+### A third index: pairs of objects
 
-In Part 3 of the notebook, the same selection is applied to 200,000 data events: clusters with $|\eta| < 2$ and $N_\text{hits} > 70$,
-in events with MET > 200 GeV. The result is a histogram of the leading-cluster $N_\text{hits}$, made with
-[hist](https://hist.readthedocs.io) and plotted with [mplhep](https://mplhep.readthedocs.io):
+Some quantities belong to two objects, e.g. the distance in $\eta$ between two clusters, or between a cluster and a jet.
+`ak.combinations(array, 2)` builds all pairs of objects in each event; the position inside the pair is a third index:
 
 ~~~
-h = hist.Hist(hist.axis.Regular(50, 0, 1000, name="nhits", label=r"Leading cluster $N_\text{hits}$"))
-h.fill(nhits=nhits)
-hep.histplot(h, ax=ax, yerr=True, histtype="errorbar")
+pairs = ak.combinations(toy.clusterEta, 2)
+│
+├── event 0                       pairs[0]          one pair
+│   └── pair 0 : (1.2, -2.3)      pairs[0][0]
+│       ├── [0] :  1.2            first member      ← third index
+│       └── [1] : -2.3            second member
+├── event 1 : no pairs            pairs[1]          []
+└── event 2                       pairs[2]          three pairs
+    ├── pair 0 : (0.9, -1.5)
+    ├── pair 1 : (0.9,  1.8)
+    └── pair 2 : (-1.5, 1.8)
+~~~
+{: .output}
+
+`ak.unzip(pairs)` splits them into the first and second members. In this exercise the ntuples already contain the pair quantities
+we need (e.g. `cscRechitClusterJetVetoPt`, from cluster–jet pairs), so there is no exercise on pairs.
+
+## From a selection to a histogram
+
+In Part 3 of the notebook, **the selection you built on the toy** runs on a signal simulation sample ($H \to SS$, $m_S = 40$ GeV, $c\tau = 1$ m).
+The code is the same line by line; only the branch names change:
+
+| toy | ntuple |
+|---|---|
+| `met` | `met` |
+| `clusterNhits` | `cscRechitClusterSize` |
+| `clusterEta` | `cscRechitClusterEta` |
+| `weight` | `weight * pileupWeight * metSF` |
+
+The result is a weighted histogram of the leading-cluster $N_\text{hits}$, made with [hist](https://hist.readthedocs.io)
+and plotted with [mplhep](https://mplhep.readthedocs.io):
+
+~~~
+h = hist.Hist(
+    hist.axis.Regular(50, 0, 1000, name="nhits", label=r"Leading cluster $N_\text{hits}$"),
+    storage=hist.storage.Weight(),
+)
+h.fill(nhits=nhits, weight=w)
+hep.histplot(h, ax=ax, yerr=True, histtype="step")
 ~~~
 {: .language-python}
-
-> ## Exercise: select the data
->
-> Write the cluster mask, the event mask and the numpy array `nhits` of the leading selected cluster, using the branches
-> `cscRechitClusterSize`, `cscRechitClusterEta` and `met`. Then look at the histogram: how steeply does the background fall with $N_\text{hits}$?
-{: .challenge}
 
 The real analysis has more cuts on the clusters and on the events (you will see why in the analysis strategy episode),
 but every one of them is written with the techniques 1-9. From the ABCD episode on, the full selection lives in `lib/analysis.py`,

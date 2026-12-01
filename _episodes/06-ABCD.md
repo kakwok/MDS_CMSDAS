@@ -69,8 +69,8 @@ The selection of this and the following notebooks is in `lib/analysis.py`. The n
 | `ak.sum(sel_cluster, axis=1) >= 1` | 5. counting per event |
 | `sel_cls = sel_cls[sel_ev]` | 6. keeping masks aligned |
 | `ak.firsts(cls[branch][sel_cls])` | 7. the leading object |
-| `ak.to_numpy(...)` | 8. from awkward to numpy |
-| `[passid]`, `abcd_counts`: `w[hi & ~close].sum()` | 9. masks on numpy arrays, weighted counts |
+| `ak.to_numpy(...)` | 8. preparing to fill a histogram |
+| `[passid]`, `abcd_counts`: `w[hi & ~close].sum()` | 9. event weights (numpy masks, weighted counts) |
 
 > ## New exercise (6.3 and 6.4, pending approval)
 >
