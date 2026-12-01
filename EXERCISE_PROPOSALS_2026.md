@@ -35,17 +35,17 @@ inline. Nothing in this file is implemented until it is approved.
 ## Ep02: coffea and arrays (`coffea_arrays.ipynb`, new episode requested by the course lead)
 
 A standalone episode before the physics: how coffea loads the events (`load_events`), what an awkward array is
-(an ASCII tree: event → object → pair), and the array-masking techniques used in `lib/analysis.py`, illustrated on
+(an ASCII tree: event → object), and the array-masking techniques used in `lib/analysis.py`, illustrated on
 3 toy events with two cluster variables (N_hits, η). The notebook is one pass, top-down: every exercise comes after the
-techniques it needs. Part 3 has no exercise: it runs the selection built in Part 2 on a signal sample and ends with a
-weighted histogram of the leading-cluster N_hits. `ABCD_validation.ipynb` prints the `lib/analysis.py` source with a
+techniques it needs. Part 3 has no exercise: it runs the selection built in Part 2 on the full signal sample and ends with a
+weighted histogram of the leading-cluster N_hits, which is stated as the goal at the top. Pairs of objects (third index, helper functions) close the episode, without exercise. `ABCD_validation.ipynb` prints the `lib/analysis.py` source with a
 walk-through and a table mapping each line to a technique, instead of hiding it.
 
 | Approve | ID | Type | Cell | Exercise | Physics concept | ★ | Rec |
 |---|---|---|---|---|---|---|---|
 | — | 2.1 | M | technique 5 | Selected clusters per event → event selection | From an object mask to an event mask | ★ | ✓ |
 | — | 2.2 | M | after technique 7 | N_hits and \|η\| of the leading selected cluster | Keeping event and cluster masks aligned; leading object | ★★ | ✓ |
-| — | 2.3 | M | technique 9 | Weighted number of events, and the fraction with N_hits ≥ 130 | Event weights, weighted yields | ★ | ✓ |
+| — | 2.3 | M | technique 9 | Weighted number of selected events, and of those with N_hits ≥ 130 (cross-section weight) | Event weights: cross section × corrections | ★ | ✓ |
 
 ## Ep03: LLP lifetimes (`LLP_lifetimes.ipynb`)
 
