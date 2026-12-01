@@ -185,8 +185,13 @@ We now have two masks, in plain English:
 
 After the event selection there are 2 events, but the cluster mask still has 3.
 Apply the same event mask to the cluster mask before using it.
-`sel_ev` needs `n_cls >= 1` because the cluster mask removes clusters, not events (technique 4): without it, an event with
-MET > 200 GeV but no selected cluster would be kept, and its leading cluster would be `None`.
+> ## ⚠️ Important: why `sel_ev` needs `n_cls >= 1`
+>
+> **The cluster mask removes clusters, not events** (technique 4).
+> Without `n_cls >= 1`, an event with MET > 200 GeV but no selected cluster would be kept, with an empty list of clusters,
+> and its leading cluster would be `None`. The event selection must say explicitly "at least one selected cluster".
+{: .callout}
+
 `clusterNhits[sel_ev][sel_cls[sel_ev]]` reads: *in the selected events, the $N_\text{hits}$ of the selected clusters.*
 
 ~~~
@@ -281,6 +286,12 @@ The code is the same line by line; only the branch names change:
 | `clusterNhits` | `cscRechitClusterSize` |
 | `clusterEta` | `cscRechitClusterEta` |
 | `weight` | `weight` |
+
+> ## ⚠️ Remember: the cluster mask removes clusters, not events
+>
+> The event selection needs `n_cls >= 1`. In the signal sample many events have MET > 200 GeV but no selected cluster;
+> the notebook counts them. Without `n_cls >= 1` they would be kept, with a `None` leading cluster.
+{: .callout}
 
 As in the toy, only the cross-section weight is used: `weight` is normalized to 137 fb$^{-1}$ with BR($H \to SS$) = 1.
 The result, the end product of the episode, is a weighted histogram of the leading-cluster $N_\text{hits}$, made with [hist](https://hist.readthedocs.io)
