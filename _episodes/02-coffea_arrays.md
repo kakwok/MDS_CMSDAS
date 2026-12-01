@@ -20,14 +20,10 @@ keypoints:
 ---
 ## The goal: one histogram
 
-**The end product of this episode is one histogram:** the number of rechits ($N_\text{hits}$) of the leading cluster in signal events
-($H \to SS$, $m_S = 40$ GeV, $c\tau = 1$ m), for this selection:
+**The goal of this episode is one histogram:** the number of hits of the leading cluster in signal events,
+for events with MET > 200 GeV and a cluster with more than 70 hits.
 
-> - keep the clusters with $|\eta| < 2$ and more than 70 rechits;
-> - keep the events with MET > 200 GeV and at least one such cluster;
-> - take the first selected cluster of each selected event, and fill its $N_\text{hits}$ with the event weight.
-
-The episode introduces the basic technical concepts needed for it, in this order:
+The details of this selection, and the tools to write it, are explored step by step below:
 
 | Part of the notebook | Concept | Used for |
 |---|---|---|
@@ -189,6 +185,8 @@ We now have two masks, in plain English:
 
 After the event selection there are 2 events, but the cluster mask still has 3.
 Apply the same event mask to the cluster mask before using it.
+`sel_ev` needs `n_cls >= 1` because the cluster mask removes clusters, not events (technique 4): without it, an event with
+MET > 200 GeV but no selected cluster would be kept, and its leading cluster would be `None`.
 `clusterNhits[sel_ev][sel_cls[sel_ev]]` reads: *in the selected events, the $N_\text{hits}$ of the selected clusters.*
 
 ~~~
@@ -249,7 +247,8 @@ A simulated sample does not have the same number of events as the data. Each sim
 - **Cross section** (constant for a sample): with cross section $\sigma$, integrated luminosity $L$ and $N_\text{gen}$ generated events,
   every event has the weight $w = \sigma L / N_\text{gen}$, so that the sum of the weights is the expected number of events, $\sigma L$.
 - **Corrections** (different for each event): the simulation does not describe the data perfectly, e.g. the number of pileup collisions
-  or the MET trigger efficiency. Each correction is a factor that depends on the event and multiplies the weight.
+  or the MET trigger efficiency. Each correction is a factor that depends on the event and multiplies the weight
+  (in the real ntuples, e.g. `pileupWeight` and `metSF`; the full analysis uses them in later episodes).
 
 The toy uses the cross-section weight only: $\sigma = 20$ fb, $L = 150$ fb$^{-1}$ and $N_\text{gen} = 3$, so $w = 1000$ for every event.
 The number of events passing a cut is the **sum of the weights**, `w[mask].sum()`, and a histogram is filled with `weight=w`.
@@ -281,9 +280,9 @@ The code is the same line by line; only the branch names change:
 | `met` | `met` |
 | `clusterNhits` | `cscRechitClusterSize` |
 | `clusterEta` | `cscRechitClusterEta` |
-| `weight` | `weight * pileupWeight * metSF` |
+| `weight` | `weight` |
 
-`weight` is the cross-section weight (normalized to 137 fb$^{-1}$ with BR($H \to SS$) = 1); `pileupWeight` and `metSF` (MET trigger scale factor) are the corrections.
+As in the toy, only the cross-section weight is used: `weight` is normalized to 137 fb$^{-1}$ with BR($H \to SS$) = 1.
 The result, the end product of the episode, is a weighted histogram of the leading-cluster $N_\text{hits}$, made with [hist](https://hist.readthedocs.io)
 and plotted with [mplhep](https://mplhep.readthedocs.io):
 
@@ -312,12 +311,12 @@ pairs = ak.combinations(toy.clusterEta, 2)
 ├── event 0                       pairs[0]          one pair
 │   └── pair 0 : (1.2, -2.3)      pairs[0][0]
 │       ├── [0] :  1.2            eta1              ← third index
-│       └── [1] : -2.3            eta2
+│       └── [1] : -2.3            eta2              |eta1 - eta2| = 3.5
 ├── event 1 : no pairs            pairs[1]          []
 └── event 2                       pairs[2]          three pairs
-    ├── pair 0 : (0.9, -1.5)
-    ├── pair 1 : (0.9,  1.8)
-    └── pair 2 : (-1.5, 1.8)
+    ├── pair 0 : (0.9, -1.5)                        |eta1 - eta2| = 2.4
+    ├── pair 1 : (0.9,  1.8)                        |eta1 - eta2| = 0.9
+    └── pair 2 : (-1.5, 1.8)                        |eta1 - eta2| = 3.3
 ~~~
 {: .output}
 
@@ -326,10 +325,11 @@ pairs = ak.combinations(toy.clusterEta, 2)
 ~~~
 eta1      [[1.2], [], [0.9, 0.9, -1.5]]
 eta2      [[-2.3], [], [-1.5, 1.8, 1.8]]
+|eta1 - eta2|   [[3.5], [], [2.4, 0.9, 3.3]]
 ~~~
 {: .output}
 
-A pair quantity is then computed from them, e.g. `abs(eta1 - eta2)`.
+A pair quantity is then computed from them like any other array, e.g. the $\eta$ distance between the two clusters, `abs(eta1 - eta2)`.
 You rarely build pairs by hand: there are helper functions for object pairs, `ak.combinations` (inside one collection) and
 `ak.cartesian` (across two collections, e.g. cluster–jet) in awkward, and `a.delta_r(b)` and `a.nearest(b)` in coffea for objects with four-vectors.
 In this exercise the ntuples already contain the pair quantities we need (e.g. `cscRechitClusterJetVetoPt`, from cluster–jet pairs),
