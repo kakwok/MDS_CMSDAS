@@ -35,15 +35,17 @@ inline. Nothing in this file is implemented until it is approved.
 ## Ep02: coffea and arrays (`coffea_arrays.ipynb`, new episode requested by the course lead)
 
 A standalone episode before the physics: how coffea loads the events (`load_events`), and the array-masking
-techniques used in `lib/analysis.py`, illustrated on 3 toy events. Later notebooks print the `lib/analysis.py`
-source with a walk-through (`ABCD_validation.ipynb`) instead of hiding it.
+techniques used in `lib/analysis.py`, illustrated on 3 toy events with two cluster variables (N_hits, η). It ends with a
+histogram of the leading-cluster N_hits from data. `ABCD_validation.ipynb` prints the `lib/analysis.py` source with a
+walk-through and a table mapping each line to a technique, instead of hiding it.
 
 | Approve | ID | Type | Cell | Exercise | Physics concept | ★ | Rec |
 |---|---|---|---|---|---|---|---|
 | — | 2.1 | M | Part 1 | Number of clusters with N_hits > 100 in 5 data events | Event-level vs cluster-level (jagged) quantities | ★ | ✓ |
-| — | 2.2 | M | technique 5 | Selected clusters and jets per event → event selection | From an object mask to an event mask | ★ | ✓ |
-| — | 2.3 | M | technique 7 | N_hits and \|Δφ\| of the leading selected cluster | Keeping event and cluster masks aligned; leading object | ★★ | ✓ |
-| — | 2.4 | M | technique 9 | Event counts and sums of weights in A, B, C, D | Weighted yields; the ABCD bins | ★ | ✓ |
+| — | 2.2 | M | technique 5 | Selected clusters per event → event selection | From an object mask to an event mask | ★ | ✓ |
+| — | 2.3 | M | technique 7 | N_hits and \|η\| of the leading selected cluster | Keeping event and cluster masks aligned; leading object | ★★ | ✓ |
+| — | 2.4 | M | technique 9 | Weighted number of events, and the fraction with N_hits ≥ 130 | Weighted yields | ★ | ✓ |
+| — | 2.5 | M | Part 3 | Apply the toy selection to 200k data events; histogram of the leading-cluster N_hits | From a selection to a plot (coffea → hist → mplhep) | ★★ | ✓ |
 
 ## Ep03: LLP lifetimes (`LLP_lifetimes.ipynb`)
 
@@ -132,7 +134,7 @@ Differences from the table:
 
 New cells (⏳): **3.5, 3.7, 4.4, 4.6, 5.2, 5.5, 6.3, 6.4, 7.2, 7.4**.
 
-Recommended masking (baseline): **2.1–2.4, 3.3, 3.4, 4.3, 6.2, 7.1**.
+Recommended masking (baseline): **2.1–2.5, 3.3, 3.4, 4.3, 6.2, 7.1**.
 
 All other M rows are masked as baseline. N rows that are not approved are
 dropped.
