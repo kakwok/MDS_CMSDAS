@@ -46,6 +46,8 @@ events = NanoEventsFactory.from_root(
 {: .language-python}
 
 The reading is *lazy*: a branch is only read from the file the first time you use it.
+That is why printing `events` shows `??` instead of numbers: nothing has been read yet. Use a branch (`events.met`), or
+`ak.materialize(events[["runNum", "met"]])` for a few branches, to see the values.
 In the other notebooks, `load_events(file)` from `lib/analysis.py` does exactly this call.
 
 There are two kinds of branches:
