@@ -1,15 +1,14 @@
 import matplotlib.patches as patches
 import numpy as np
 import awkward as ak
-from coffea.nanoevents.methods import vector
 # pack ak array from event
-def pack(events,obj_str):
-    obj  = ak.zip(
-                {k.replace(obj_str,""):getattr(events,k) for k in events.fields if k.startswith(obj_str)}
-                ,with_name="PtEtaPhiMLorentzVector",
-                behavior=vector.behavior
-               )
-    return obj
+def pack(events, obj_str):
+    """Zip all branches starting with obj_str into one record array (e.g. cscRechitsX -> rechits.X).
+
+    Plain records: the coffea 2026 vector behaviours require lowercase coordinate names (pt, eta, phi),
+    and the notebooks only read the fields.
+    """
+    return ak.zip({k.replace(obj_str, ""): getattr(events, k) for k in events.fields if k.startswith(obj_str)})
 def drawCSCsteel(ax,hORv='v'): 
     y_max = ax.get_ylim()[1]
     if hORv=='v':
