@@ -28,6 +28,22 @@ human-approval steps.
 - Nothing is pushed or merged without human approval. `.opencode/` and the
   existing branches are left untouched.
 
+### Rules for the agent (set by the course lead, 2026-12-01)
+
+1. **Humans run all code.** The agent does not execute notebooks, containers (apptainer) or Combine, not even for
+   verification. Humans run the test environment and EAF, and report the errors; the agent fixes the code.
+   The agent's own checks are static only: every code cell parses, the student-code markers are balanced, and
+   `tools/make_student_notebooks.py` regenerates `scripts/` exactly from `solutions/`.
+2. **Test environment.** The run copy and its script are in `/uscms_data/d3/kkwok/cmsdas/MDS_Ex/MDS_testrun_2026/`
+   (`run_all.sh`: each solution notebook with `nbconvert --execute` in the mirror image, `apptainer exec --cleanenv`,
+   then Combine in CMSSW). The agent may refresh the run copy from a commit (`git archive`), but does not run it.
+3. **Ask before writing outside the repo.** New directories or files outside the repository need the course lead's
+   permission first. Working areas go under `/uscms_data/d3/kkwok/cmsdas/MDS_Ex/`.
+4. **Port, don't redesign.** Notebooks keep the structure, selection code and exercises of the 2025 `master` version.
+   Change only what Goals 1–3 require (EAF paths, ROOT/uproot → coffea, hist, mplhep, approved exercises).
+   Restructuring (new frameworks, moving code into `lib/`) needs approval first.
+5. **Never discard a human's uncommitted work** (e.g. executed outputs in a notebook): check `git status` and diffs first.
+
 ## Branches
 
 | Branch | Base | Content |
@@ -102,10 +118,10 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
   - plain uproot is used only for the Combine output trees (`limit`), which
     are not events.
 - **coffea:** `NanoEventsFactory.from_root(..., mode="virtual")` (the default
-  in coffea 2026) for interactive cells. Where many files are looped
-  (datacard yields, HNL mass grid), use `processor.Runner` with
-  `FuturesExecutor` (local, multi-core). No `mode="dask"` and no dask-awkward,
-  because no scale-out is needed.
+  in coffea 2026), through `load_events`. `create_datacard.ipynb` keeps its 2025 structure: a loop over the files
+  with the selection written out in the notebook (`processor.Runner` was tried and dropped, see rule 4).
+  `processor.Runner` with `FuturesExecutor` is only an option for the HNL mass grid (Ep08), if approved.
+  No `mode="dask"` and no dask-awkward, because no scale-out is needed.
 - **Histograms:** `coffea.hist` → `hist`.
 - **ROOT removal from notebooks:**
   - `lib/tdrstyle.py` → `mplhep.style.CMS`;
@@ -205,6 +221,18 @@ Students compare A, B and the paper's curve. Lifetime reweighting, to scan
   The run script now uses `apptainer exec --cleanenv` and a private `JUPYTER_RUNTIME_DIR`.
   **A re-run needs human approval.**
 - Static checks pass: every code cell parses, and the student notebooks regenerate identically from `solutions/`.
+
+## Execution status (2026-12-01)
+
+First test run in the mirror image (commit 63b5fc8): `LLP_lifetimes`, `ABCD_validation` and `event_display` ran;
+the others failed. Fixes (no re-run yet; the course lead runs the next round):
+- `coffea_arrays`: kernelspec `py3-preamble` (saved from EAF) → `python3`.
+- `MDS_reconstruction`: `lib/util.py` `pack` built `PtEtaPhiMLorentzVector` records, which coffea 2026 rejects for the
+  capitalized `Phi`/`Eta` fields → plain records (no vector method is used).
+- `analysis_strategy`: hist axis `sample` is a protected keyword of `hist.fill` → `dataset`.
+- `create_datacard`: the `processor.Runner` rewrite failed when merging chunks → back to the 2025 notebook with only the
+  coffea port (`load_events`, `ak.sum`, `ak.to_numpy`, `lib/config.py` paths); `limitPlot` and Combine follow from it.
+- Run script: the proxy is visible in the container (`-B /uscms/homes`) and the exit code is recorded correctly.
 
 ## Human to-dos
 

@@ -95,7 +95,7 @@ walk-through and a table mapping each line to a technique, instead of hiding it.
 
 | Approve | ID | Type | Cell | Exercise | Physics concept | ★ | Rec |
 |---|---|---|---|---|---|---|---|
-| — | 7.1 | M | create_datacard [12] | Signal yields in the A–D bins with lifetime reweighting (reuses 3.4) | Signal model for a lifetime scan | ★ | ✓ |
+| — | 7.1 | M | create_datacard [12] | The original 2025 exercise: data counts and signal yields (with lifetime reweighting) in bins B, C, D | ABCD bins, signal model for a lifetime scan | ★ | ✓ |
 | [ ] ⏳ | 7.2 | N | before Combine | Counting CLs by hand for one cτ (n = 3, b from ABCD) with scipy; compare with Combine | What AsymptoticLimits computes | ★★ | ✓ |
 | — | 7.3 | M | limitPlot [3] | Convert Combine's r into a BR limit (division by the signal norm) | Signal strength vs branching ratio | ★ | |
 | [ ] ⏳ | 7.4 | N | limitPlot end | Overlay 1/(acceptance × efficiency) from Ep03/Ep04 on the limit curve | Why the limit curve has its shape | ★★ | ✓ |
