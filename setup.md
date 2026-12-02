@@ -20,8 +20,9 @@ If EAF is not available, use the [backup setup](#backup-jupyter-on-the-cmslpc-no
 
 ## 2. Prepare your working area (EAF terminal)
 
-Your EAF home directory is separate from your cmslpc home. Work in your uscms work area (`/uscms_data/d3/$USER`),
-which is mounted on EAF. The first time, link it into your EAF home so that it shows up in the JupyterLab file browser:
+Your EAF home directory (`~`) is separate from your cmslpc home, but your cmslpc areas are mounted on EAF:
+your cmslpc home directory at `/uscms/home/$USER` and your uscms work area at `/uscms_data/d3/$USER`.
+Work in the uscms work area. The first time, link it into your EAF home so that it shows up in the JupyterLab file browser:
 
 ~~~
 ln -s /uscms_data/d3/$USER ~/uscmswork   # first time only
@@ -49,8 +50,20 @@ Combine is installed later, in the [statistics episode]({{ page.root }}{% link _
 
 The notebooks read their input files from EOS through xrootd, which needs a grid proxy.
 
-The first time, put your grid certificate in `~/.globus`. Upload your certificate file (here `mycert.p12`) to your EAF home
-with the JupyterLab file browser, then:
+The first time, put your grid certificate in `~/.globus` of your EAF home.
+
+**If you already have a certificate on cmslpc**, it is in the `.globus` directory of your cmslpc home, which is mounted on EAF.
+Find it and copy it:
+
+~~~
+ls -l /uscms/home/$USER/.globus/          # should list usercert.pem and userkey.pem
+mkdir -p ~/.globus
+cp /uscms/home/$USER/.globus/usercert.pem /uscms/home/$USER/.globus/userkey.pem ~/.globus/
+chmod 400 ~/.globus/usercert.pem ~/.globus/userkey.pem
+~~~
+{: .language-bash}
+
+**Otherwise**, upload your certificate file (here `mycert.p12`) to your EAF home with the JupyterLab file browser, then:
 
 ~~~
 mkdir -p ~/.globus && mv ~/mycert.p12 ~/.globus/ && cd ~/.globus
