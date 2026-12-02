@@ -12,13 +12,11 @@ If EAF is not available, use the [backup setup](#backup-jupyter-on-the-cmslpc-no
 
 # Run exercises on EAF
 
-## 1. Start a JupyterLab server
+## 1. Connecting to EAF
 
-1. Go to [https://analytics-hub.fnal.gov](https://analytics-hub.fnal.gov) and log in with your Fermilab Services account.
-2. In the server options, choose the CMS LPC image **`cmslpc-dasklatest-notebook:alma9_22`** (AlmaLinux 9, coffea 2026) and start the server.
+1. Go to [https://eaf.fnal.gov/](https://eaf.fnal.gov/) and log in with your Fermilab Services account.
+2. In the server options, choose the CMS LPC image (AlmaLinux 9, coffea 2026) and start the server.
 3. In JupyterLab, open a terminal: **File → New → Terminal**.
-
-<!-- TODO(verify on EAF): exact label of the image in the server-options page. -->
 
 ## 2. Prepare your working area (EAF terminal)
 
