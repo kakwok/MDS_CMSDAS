@@ -85,8 +85,7 @@ def leading_cluster(ev, time_region="in-time", extra_fields=()):
     }
     if "weight" in ev.fields:
         out["weight"] = ak.to_numpy(cls.weight * cls.pileupWeight * cls.metSF)[passid]
-        # two LLPs per event; reshape keeps the (n, 2) shape also when a chunk has no selected event
-        out["gLLP_ctau"] = ak.to_numpy(cls.gLLP_ctau).reshape(-1, 2)[passid]
+        out["gLLP_ctau"] = ak.to_numpy(cls.gLLP_ctau)[passid]
     for f in extra_fields:
         out[f] = ak.to_numpy(cls[f])[passid]
     return out
