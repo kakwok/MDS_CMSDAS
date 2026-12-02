@@ -109,7 +109,10 @@ DATA_PATH = "root://cmseos.fnal.gov//store/user/cmsdas/2026/long_exercises/MDS/"
 
 # Backup: Jupyter on the cmslpc node
 
-Use this setup only if EAF is not available.
+Use this setup only if EAF is not available. Click below to expand the instructions and the useful tips.
+
+<details markdown="1">
+<summary><b>Backup setup on the cmslpc node, and useful tips</b></summary>
 
 Open a terminal/console, connect to cmslpc-el9 and prepare your working area:
 
@@ -181,5 +184,6 @@ launchJupyter
 {: .language-bash}
 after you login.
 
+</details>
 
 {% include links.md %}
