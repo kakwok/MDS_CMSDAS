@@ -101,18 +101,47 @@ walk-through and a table mapping each line to a technique, instead of hiding it.
 | [ ] ⏳ | 7.4 | N | limitPlot end | Overlay 1/(acceptance × efficiency) from Ep03/Ep04 on the limit curve | Why the limit curve has its shape | ★★ | ✓ |
 | [ ] ⏳ | 7.5 | N | optional | Rerun Combine without `ggH_higgsPt` and compare the expected limits | Effect of systematic uncertainties | ★★ | |
 
-## Ep08: Reinterpretation (new chapter)
+## Ep08: Reinterpretation (new chapter, `reinterpretation.ipynb`), draft for approval
 
-The exercises are defined in [UPGRADE_PLAN_2026.md](UPGRADE_PLAN_2026.md#goal-3-ep08-reinterpretation):
+The chapter as a whole is approved in the plan ([Goal 3](UPGRADE_PLAN_2026.md#goal-3-ep08-reinterpretation)).
+Below is the proposed cell list (drafted 2026-12-03, **not yet written**). Each row says what it needs; ⛔ marks an input
+that does not exist yet (see "Blockers" below). Following the agent rules: the Ep07 selection, `make_datacard` and the
+datacard format are reused unchanged, and nothing is moved into `lib/` without approval.
 
-- single-LLP lifetime reweighting (contrast with 3.4);
-- cτ as a function of |V|² and m_N;
-- applying the HEPData maps;
-- the generator-level time cut (reuses 5.5) and Δφ cut;
-- comparing the full-sim and efficiency-map lines.
+**Goal stated at the top (one plot):** the excluded region in the ($m_N$, $|V_{\tau N}|^2$) plane from the Run-2 MDS search,
+obtained two ways, (A) full simulation and (B) the public efficiency maps, compared with the published recast
+(arXiv:2210.17446).
 
-The chapter as a whole is approved in the plan. Its individual cells will be
-listed here for approval once the notebook is drafted.
+| Approve | ID | Type | Part | Cell / exercise | Physics concept | Needs | ★ | Rec |
+|---|---|---|---|---|---|---|---|---|
+| [ ] ⏳ | 8.1 | N | 1. HNL as an LLP | Production: σ(W→ℓN) = σ(W→ℓν) · \|V\|² · phase-space factor (1−x²)²(1+x²/2), x = m_N/m_W. Plot σ vs m_N for \|V\|² = 1e-6. | Mixing suppresses the coupling; W production | — | ★ | ✓ |
+| [ ] ⏳ | 8.2 | N | 1. HNL as an LLP | Lifetime: Γ ∝ \|V\|² m_N⁵ (above thresholds). From a reference width per mass (MadWidth, from the sample production), compute cτ(m_N, \|V\|²) and find the \|V\|² band with 0.1 m < cτ < 10 m for each mass. | Why light HNLs are long-lived; where the MDS is sensitive | reference widths ⛔2 | ★★ | ✓ |
+| [ ] ⏳ | 8.3 | N | 2. Lifetime reweighting | Derive the weight for **one** LLP per event, w = (cτ₀/cτ₁) e^{−t(1/cτ₁−1/cτ₀)}, and compare with `weight_calc` (two LLPs, Ep03 3.4). Check on the H→SS sample with one LLP masked. | Event weight from the decay-time pdf; one vs two LLPs | — | ★★ | ✓ |
+| [ ] ⏳ | 8.4 | N | 2. Lifetime reweighting | Signal yield vs \|V\|² at fixed m_N: N(\|V\|²) = σ(\|V\|²)·L·ε(cτ(\|V\|²)). Show the two competing effects (σ ∝ \|V\|², ε peaks at cτ ~ m). | The "tongue" shape of LLP exclusion plots | 8.1–8.3 | ★★ | ✓ |
+| [ ] ⏳ | 8.5 | N | 3. Line A: full sim | Apply the Ep07 selection (unchanged, as in `create_datacard`) to the HNL samples → yields in A–D per (m_N, \|V\|²) via 8.3–8.4 → datacards with the unchanged `make_datacard`. Combine is run by the human. | Recasting with full simulation | HNL samples ⛔1 | ★ | ✓ |
+| [ ] ⏳ | 8.6 | N | 3. Line A: full sim | Read the Combine limits (uproot), find r = 1 per mass → excluded \|V\|² band; plot. | From a signal-strength limit to a model-parameter limit | 8.5 + Combine | ★★ | ✓ |
+| [ ] ⏳ | 8.7 | N | 4. Line B: efficiency maps | Load the HEPData tables (cluster efficiency vs EM and hadronic energy, by decay region; N_station > 1 efficiency) and plot them with `hep.hist2dplot`. | What a reinterpretation map encodes | HEPData tables ⛔3 | ★ | ✓ |
+| [ ] ⏳ | 8.8 | N | 4. Line B: efficiency maps | Generator-level selection: decay inside the CSC volume (regions), time cut from β (reuses Ep05 5.5: Δt = L/(βc) − L/c), Δφ(N, p_T^miss), jet veto; per-event efficiency from the maps; numpy port of `cut_based_id`. | Applying detector response without simulation | gen EM/had split ⛔4, tables ⛔3 | ★★★ | ✓ |
+| [ ] ⏳ | 8.9 | N | 4. Line B: efficiency maps | Pipeline check on H→SS: line B vs full sim (CMS quotes 20–35 % agreement). | Validating a recast before trusting it | H→SS EM/had split ⛔4 | ★★ | ✓ |
+| [ ] ⏳ | 8.10 | N | 5. Comparison | Overlay A, B and the published curve; discuss the differences with the limitations list (maps validated only for H→SS, gen-level cuts, normalization, Majorana vs Dirac, no muon mixing, no meson production, MET trigger). | Limits of a reinterpretation | paper curve ⛔5 | ★★ | ✓ |
+| [ ] ⏳ | 8.11 | N | Side exercise | `scripts/reinterpretation/gen_hnl_delphes.sh <mass> <mixing> 1000`: MG5 3.6.4 → Pythia8 → Delphes 3.5.1 with `delphes_card_CMS_CSCCluster.tcl` (all present in LCG_110); compare with full sim at generator level. Run in a separate terminal, not the notebook kernel. | How the samples are made | UFO ⛔6 | ★★ | |
+| [ ] ⏳ | 8.12 | N | Optional | \|V_eN\|² instead of \|V_τN\|²; or the HL-LHC variants (tighter N_hits, lower MET) as sensitivity vs background. | Model dependence; future reach | 8.5–8.6 | ★★★ | |
+
+**Blockers (inputs that do not exist yet, checked 2026-12-03):**
+1. **HNL full-sim samples**: none in `/store/user/cmsdas/2026/long_exercises/MDS/` (only H→SS). Sample request: see the plan.
+2. **Reference widths** per mass: from the sample production (MadWidth in the param card), or computed with the UFO (⛔6).
+3. **HEPData tables (ins1883075)**: not downloaded; the agent's network access to hepdata.net was refused. A human downloads
+   them into `data/reinterpretation/`, or allows the host. The table names above are from the plan and must be checked
+   against the record.
+4. **EM/hadronic energy split** at generator level: not in the current ntuples (`gLLP_EMEnergy`, `gLLP_hadEnergy` are
+   requested for the HNL samples). **New finding:** the pipeline check (8.9) needs the same split for **H→SS**, which the
+   existing H→SS ntuples also lack. Options: add the branches to the H→SS ntuples too, or take the split from a Delphes
+   H→SS production (8.11), whose generator particles give it directly.
+5. **Published curve** of arXiv:2210.17446 for the comparison: needs the numbers (from the authors or digitized).
+6. **`SM_HeavyN` UFO**: not among the MadGraph models in LCG_110; to be added to `scripts/reinterpretation/models/` (FeynRules).
+
+**What can be written before the blockers are lifted:** 8.1, 8.3, 8.4 (on H→SS and toy numbers), the notebook skeleton
+with the goal and part structure, and the Ep09 renaming of the event display. 8.2 can use placeholder widths, clearly marked.
 
 ## Ep09: Event display (optional)
 
