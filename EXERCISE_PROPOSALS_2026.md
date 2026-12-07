@@ -103,45 +103,48 @@ walk-through and a table mapping each line to a technique, instead of hiding it.
 
 ## Ep08: Reinterpretation (new chapter, `reinterpretation.ipynb`), draft for approval
 
-The chapter as a whole is approved in the plan ([Goal 3](UPGRADE_PLAN_2026.md#goal-3-ep08-reinterpretation)).
-Below is the proposed cell list (drafted 2026-12-03, **not yet written**). Each row says what it needs; ⛔ marks an input
-that does not exist yet (see "Blockers" below). Following the agent rules: the Ep07 selection, `make_datacard` and the
-datacard format are reused unchanged, and nothing is moved into `lib/` without approval.
+**Revised 2026-12-04** after the course lead's decisions. The chapter teaches the *recasting process*:
+- electron mixing only;
+- pre-generated Delphes samples; students don't generate;
+- no full simulation, so the old lines A/B comparison, the H→SS pipeline check and lifetime reweighting are dropped.
 
-**Goal stated at the top (one plot):** the excluded region in the ($m_N$, $|V_{\tau N}|^2$) plane from the Run-2 MDS search,
-obtained two ways, (A) full simulation and (B) the public efficiency maps, compared with the published recast
-(arXiv:2210.17446).
+Everything runs top-down in one pass. Each step ends with a number students can check against the provided reference
+yields (`yields_cutflow.txt`, `yields_vs_V2.csv`). Code is shown in the notebook, not hidden in `lib/`.
+
+**Goal stated at the top (one plot, plain English):** "Which HNL masses and electron mixings does the Run-2 MDS search
+exclude, if we only use what CMS made public? And would a search triggered on the electron do better?" The end
+product is the excluded region in the (m_N, |V_eN|²) plane, compared with arXiv:2210.17446 Fig. 2 (right).
 
 | Approve | ID | Type | Part | Cell / exercise | Physics concept | Needs | ★ | Rec |
 |---|---|---|---|---|---|---|---|---|
-| [ ] ⏳ | 8.1 | N | 1. HNL as an LLP | Production: σ(W→ℓN) = σ(W→ℓν) · \|V\|² · phase-space factor (1−x²)²(1+x²/2), x = m_N/m_W. Plot σ vs m_N for \|V\|² = 1e-6. | Mixing suppresses the coupling; W production | — | ★ | ✓ |
-| [ ] ⏳ | 8.2 | N | 1. HNL as an LLP | Lifetime: Γ ∝ \|V\|² m_N⁵ (above thresholds). From a reference width per mass (MadWidth, from the sample production), compute cτ(m_N, \|V\|²) and find the \|V\|² band with 0.1 m < cτ < 10 m for each mass. | Why light HNLs are long-lived; where the MDS is sensitive | reference widths ⛔2 | ★★ | ✓ |
-| [ ] ⏳ | 8.3 | N | 2. Lifetime reweighting | Derive the weight for **one** LLP per event, w = (cτ₀/cτ₁) e^{−t(1/cτ₁−1/cτ₀)}, and compare with `weight_calc` (two LLPs, Ep03 3.4). Check on the H→SS sample with one LLP masked. | Event weight from the decay-time pdf; one vs two LLPs | — | ★★ | ✓ |
-| [ ] ⏳ | 8.4 | N | 2. Lifetime reweighting | Signal yield vs \|V\|² at fixed m_N: N(\|V\|²) = σ(\|V\|²)·L·ε(cτ(\|V\|²)). Show the two competing effects (σ ∝ \|V\|², ε peaks at cτ ~ m). | The "tongue" shape of LLP exclusion plots | 8.1–8.3 | ★★ | ✓ |
-| [ ] ⏳ | 8.5 | N | 3. Line A: full sim | Apply the Ep07 selection (unchanged, as in `create_datacard`) to the HNL samples → yields in A–D per (m_N, \|V\|²) via 8.3–8.4 → datacards with the unchanged `make_datacard`. Combine is run by the human. | Recasting with full simulation | HNL samples ⛔1 | ★ | ✓ |
-| [ ] ⏳ | 8.6 | N | 3. Line A: full sim | Read the Combine limits (uproot), find r = 1 per mass → excluded \|V\|² band; plot. | From a signal-strength limit to a model-parameter limit | 8.5 + Combine | ★★ | ✓ |
-| [ ] ⏳ | 8.7 | N | 4. Line B: efficiency maps | Load the HEPData tables (cluster efficiency vs EM and hadronic energy, by decay region; N_station > 1 efficiency) and plot them with `hep.hist2dplot`. | What a reinterpretation map encodes | HEPData tables ⛔3 | ★ | ✓ |
-| [ ] ⏳ | 8.8 | N | 4. Line B: efficiency maps | Generator-level selection: decay inside the CSC volume (regions), time cut from β (reuses Ep05 5.5: Δt = L/(βc) − L/c), Δφ(N, p_T^miss), jet veto; per-event efficiency from the maps; numpy port of `cut_based_id`. | Applying detector response without simulation | gen EM/had split ⛔4, tables ⛔3 | ★★★ | ✓ |
-| [ ] ⏳ | 8.9 | N | 4. Line B: efficiency maps | Pipeline check on H→SS: line B vs full sim (CMS quotes 20–35 % agreement). | Validating a recast before trusting it | H→SS EM/had split ⛔4 | ★★ | ✓ |
-| [ ] ⏳ | 8.10 | N | 5. Comparison | Overlay A, B and the published curve; discuss the differences with the limitations list (maps validated only for H→SS, gen-level cuts, normalization, Majorana vs Dirac, no muon mixing, no meson production, MET trigger). | Limits of a reinterpretation | paper curve ⛔5 | ★★ | ✓ |
-| [ ] ⏳ | 8.11 | N | Side exercise | `scripts/reinterpretation/gen_hnl_delphes.sh <mass> <mixing> 1000`: MG5 3.6.4 → Pythia8 → Delphes 3.5.1 with `delphes_card_CMS_CSCCluster.tcl` (all present in LCG_110); compare with full sim at generator level. Run in a separate terminal, not the notebook kernel. | How the samples are made | UFO ⛔6 | ★★ | |
-| [ ] ⏳ | 8.12 | N | Optional | \|V_eN\|² instead of \|V_τN\|²; or the HL-LHC variants (tighter N_hits, lower MET) as sensitivity vs background. | Model dependence; future reach | 8.5–8.6 | ★★★ | |
+| [ ] ⏳ | 8.1 | N | 1. The model | W → eN, N → ν/e + (qq̄, ℓℓ, νν). Read σ and the width from one sample (`delphes.log`, `width.txt`); compute cτ = ħc/Γ. Exercise: σ and cτ at another \|V\|², using σ ∝ \|V\|² and cτ ∝ 1/\|V\|². | Mixing sets both production and lifetime | samples ⛔1 | ★ | ✓ |
+| [ ] ⏳ | 8.2 | N | 1. The model | For each mass, find the \|V\|² band with 1 m < βγcτ < 10 m (typical βγ from the sample). | Why light HNLs reach the muon system | 8.1 | ★ | ✓ |
+| [ ] ⏳ | 8.3 | N | 2. What CMS made public | Load the HEPData tables: cluster efficiency vs EM and hadronic energy in regions A and B, and N_station > 1 vs hadronic energy. Plot them with `hep.hist2dplot`. Show the cut-based ID function with a walk-through; no bug hunt. | What a reinterpretation map encodes, and what it needs from the model | HEPData ✓ | ★ | ✓ |
+| [ ] ⏳ | 8.4 | N | 3. What the model gives | Read the `llp` branch: η, φ, β, EM and hadronic energy of the decay products. ⚠️ several copies per event, so take the last. Plot E_had vs E_EM; find the fraction with E_had = 0 (decays to ννν, νℓℓ). | What the map's inputs are at generator level | samples ⛔1 | ★★ | ✓ |
+| [ ] ⏳ | 8.5 | N | 4. Event selection | MET ≥ 200 GeV, \|Δφ(N, MET)\| < 0.75, no jet within ΔR < 0.4 of N, one cut at a time. Cutflow in expected events (σ·137 fb⁻¹). **Check:** the reference "produced, …" lines. | Applying the analysis cuts the maps leave out | 8.4 | ★★ | ✓ |
+| [ ] ⏳ | 8.6 | N | 5. Where the HNL decays | Region B along the HNL direction: the path-length interval for 671 < \|z\| < 1100 cm, r < 695.5 cm, \|η\| < 2, and the time cut L(1/β − 1)/c < 12.5 ns. Probability to decay inside, e^{−L₁/λ} − e^{−L₂/λ} with λ = βγcτ. Region A is given (same pattern). **Check:** the "× P(decay …)" line. | Decay probability instead of a decay position; one sample covers every cτ | 8.5 | ★★★ | ✓ |
+| [ ] ⏳ | 8.7 | N | 5. Where the HNL decays | Multiply by the map efficiency, then by the cut-based ID. **Check:** the next two cutflow lines and the region A/B split. | Per-event efficiency as a weight, not a random accept/reject | 8.3, 8.6 | ★★ | ✓ |
+| [ ] ⏳ | 8.8 | N | 6. From yield to limit | N_sig(\|V\|²) at one mass: σ ∝ \|V\|², P(decay) peaks when βγcτ ~ the detector distance. Plot it and find where N_sig > s95 = 6.89. s95 is given, from n = 3 observed and b = 2 ± 1 in bin D (the paper's signal region; bin A in our notebooks), with 20 % signal uncertainty; link back to Ep07. **Check:** `yields_vs_V2.csv`. | The two competing effects behind the "tongue" | 8.7 | ★★ | ✓ |
+| [ ] ⏳ | 8.9 | N | 6. From yield to limit | Repeat 8.4–8.8 for all masses with a helper that wraps the cells above (shown, not hidden). Draw the excluded region and overlay the published curve. | The tongue: mass reach and mixing reach | 8.8, paper curve ⛔2 | ★★ | ✓ |
+| [ ] ⏳ | 8.10 | N | 7. Could we do better? | Count the produced events with an electron of pT > 30 GeV and \|η\| < 2.5 (single-electron trigger), with no MET cut, and compare with the MET ≥ 200 GeV count. **Check:** the "[compare]" line. Discussion: what a dedicated lepton-triggered search would gain, and what new backgrounds it would face. | Trigger choice drives sensitivity; recasting shows where a dedicated search pays off | 8.5 | ★★ | ✓ |
+| [ ] ⏳ | 8.11 | N | 8. Limitations | Short list: the maps are validated only for H→SS; generator-level cuts (Delphes jets start at 20 GeV, not 10); normalization (NNLO, W pT); Majorana vs Dirac; no meson production; MET trigger. Students rank which matter most for their result. | Knowing when a recast can be trusted | — | ★ | |
+| [ ] ⏳ | 8.12 | N | Side (read only) | How the samples were made: `gen_hnl_delphes.sh` and `run_grid.sh` (MG5 → Pythia8 → Delphes; `LesHouches:setLifetime = 2` is what displaces the HNL decay). Not run in the course. | What "pre-generated" hides | — | ★ | |
 
-**Blockers (inputs that do not exist yet, checked 2026-12-03):**
-1. **HNL full-sim samples**: none in `/store/user/cmsdas/2026/long_exercises/MDS/` (only H→SS). Sample request: see the plan.
-2. **Reference widths** per mass: from the sample production (MadWidth in the param card), or computed with the UFO (⛔6).
-3. **HEPData tables (ins1883075)**: not downloaded; the agent's network access to hepdata.net was refused. A human downloads
-   them into `data/reinterpretation/`, or allows the host. The table names above are from the plan and must be checked
-   against the record.
-4. **EM/hadronic energy split** at generator level: not in the current ntuples (`gLLP_EMEnergy`, `gLLP_hadEnergy` are
-   requested for the HNL samples). **New finding:** the pipeline check (8.9) needs the same split for **H→SS**, which the
-   existing H→SS ntuples also lack. Options: add the branches to the H→SS ntuples too, or take the split from a Delphes
-   H→SS production (8.11), whose generator particles give it directly.
-5. **Published curve** of arXiv:2210.17446 for the comparison: needs the numbers (from the authors or digitized).
-6. **`SM_HeavyN` UFO**: not among the MadGraph models in LCG_110; to be added to `scripts/reinterpretation/models/` (FeynRules).
+**Status (2026-12-07):** cell list approved for a first pass; first draft written (`solutions/reinterpretation.ipynb`,
+student version `scripts/reinterpretation.ipynb`), not yet executed. The electron grid is generated: 8 masses (1.0, 1.5, 2.0, 2.25,
+2.5, 3.0, 3.5, 4.0 GeV), sample list in `data/reinterpretation/hnl_e_samples.csv`, reference yields in
+`data/reinterpretation/reference/`. Result (x 2.6): excluded up to m_N ≈ 2.4 GeV (2.0 GeV: 3.0e-4 to 3.3e-3).
 
-**What can be written before the blockers are lifted:** 8.1, 8.3, 8.4 (on H→SS and toy numbers), the notebook skeleton
-with the goal and part structure, and the Ep09 renaming of the event display. 8.2 can use placeholder widths, clearly marked.
+Differences from the table: σ and Γ come from `hnl_e_samples.csv` rather than from `delphes.log` / `width.txt` (text files over xrootd
+are awkward on EAF); 8.2 uses a typical momentum of 300 GeV, checked in 8.4; 8.9 smooths the boundary by interpolating log N_sig in
+the mass at fixed |V|² m_N⁶ (lab decay length), see `solutions/reinterpretation/combine_grid.py` for the instructor check.
+
+**Open (human):**
+1. Copy each `delphes.root` to `/store/user/cmsdas/2026/long_exercises/MDS/reinterpretation/hnl_e/e_mN<m>/delphes.root`
+   (`config.hnl_file`), about 14 MB each.
+2. Published e-mixing curve (arXiv:2210.17446 Fig. 2 right) as `data/reinterpretation/published_e_mixing.csv` (columns `mN,V2`);
+   the 8.9 plot draws it when the file exists.
+3. Run the notebook once and report errors.
 
 ## Ep09: Event display (optional)
 

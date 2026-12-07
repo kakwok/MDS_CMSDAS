@@ -17,3 +17,12 @@ SIGNAL_DIR = DATA_PATH + "signal/nocuts/"
 def signal_file(mass, ctau_mm):
     """H->SS->4b signal sample, m_S = mass [GeV], c*tau = ctau_mm [mm], weighted to 137/fb."""
     return SIGNAL_DIR + f"ggH_HToSSTobbbb_MH-125_MS-{mass}_ctau-{ctau_mm}_137000pb_weighted.root"
+
+# Ep08 reinterpretation: pre-generated W -> e N (HNL) Delphes samples, one directory per HNL mass
+# (sample names and cross sections in data/reinterpretation/hnl_e_samples.csv)
+REINTERP_DIR = DATA_PATH + "reinterpretation/hnl_e/"
+
+
+def hnl_file(sample):
+    """Delphes file of one HNL sample, e.g. sample = "e_mN2.0" (made with scripts/reinterpretation/run_grid.sh)."""
+    return REINTERP_DIR + f"{sample}/delphes.root"

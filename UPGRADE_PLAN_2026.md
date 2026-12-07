@@ -16,8 +16,9 @@ human-approval steps.
    cells.
 3. **New reinterpretation chapter.** Use the CMS EXO-20-015 reinterpretation
    material with a heavy neutral lepton (HNL) signal model
-   ([arXiv:2210.17446](https://arxiv.org/abs/2210.17446)). Students reproduce
-   the main result and understand its limitations.
+   ([arXiv:2210.17446](https://arxiv.org/abs/2210.17446)). Students learn the
+   recasting process on pre-generated samples (electron mixing, no full
+   simulation) and understand its limitations.
 
 ## Guardrails
 
@@ -143,65 +144,62 @@ branch, commit `f78dc83` left four notebooks as invalid JSON:
 The new chapter goes right after Limits (Ep07). Event display moves to
 `09-EventDisplay.md` and is marked optional.
 
+**Revised 2026-12-04 (course lead):** the chapter teaches the *recasting
+process*, not HNL physics. Electron mixing only, pre-generated Delphes samples,
+no full simulation.
+
 ### Physics target
 
-- Majorana HNL, produced in W → ℓN, following arXiv:2210.17446 (Cottin, Helo,
-  Hirsch, Peña, Wang, Xie, JHEP 02 (2023) 011).
-- Main result: the Run-2 recast (137 fb⁻¹), |V_τN|² vs m_N (~1–6 GeV).
-- Follow-up exercise: |V_eN|². Optional: the HL-LHC strategies (tighter N_hits
-  cut, lower MET threshold), as an exercise on sensitivity versus background.
+- Majorana HNL, produced in W → eN, following arXiv:2210.17446 (Cottin, Helo,
+  Hirsch, Peña, Wang, Xie, JHEP 02 (2023) 011), Fig. 2 right (electron mixing).
+- Result: the Run-2 MDS recast (137 fb⁻¹), the excluded |V_eN|² vs m_N
+  ("tongue"), from the public EXO-20-015 efficiency maps.
+- Closing discussion: W → eN has a prompt electron, yet the MDS search
+  triggers on MET. Students compare the signal a single-electron trigger
+  would keep with the MET ≥ 200 GeV yield, and suggest a dedicated
+  lepton-triggered search.
 
-### Two results from the same full-sim samples
+### Method (one line, no full sim)
 
-Both results go through the **unchanged Ep07 ABCD card** and Combine.
+- Inputs per event, from the Delphes `llp` branch: η, φ, β, EM and hadronic
+  energy of the decay products. Also MET and jets.
+- Event selection: MET ≥ 200 GeV, |Δφ(N, MET)| < 0.75, no jet within ΔR < 0.4.
+- Decay probability in regions A and B, within the cluster-time window,
+  integrated analytically along the HNL direction for any cτ.
+- Weights: the cluster efficiency map (EM/hadronic energy, region A/B), then
+  the cut-based ID (Nstation > 1 map and average station).
+- One sample per mass covers all |V_eN|²: σ ∝ |V|², cτ ∝ 1/|V|², and the
+  kinematics don't change. Limit: s95 = 6.89 events (CLs, n = 3, b = 2 ± 1,
+  20 % signal uncertainty).
 
-- **(A) Full-sim line:** HNL reco yields with the Ep05–07 selection in the
-  ABCD bins.
-- **(B) Efficiency-map line:** the generator-level info of the same samples is
-  run through the EXO-20-015 reinterpretation material:
-  - cluster efficiency vs EM/hadronic energy in regions A and B;
-  - Nstation>1 efficiency;
-  - a numpy port of `cut_based_id`;
-  - the time cut, jet veto and Δφ applied at generator level.
+### Inputs (supplied by humans; students do not generate)
 
-Students compare A, B and the paper's curve. Lifetime reweighting, to scan
-|V|², is a student exercise.
+- **Pre-generated Delphes samples:** e mixing, m_N = 1.0–4.0 GeV in 0.5 GeV
+  steps (7 points), 50k LHE events each. Each sample has `delphes.root`
+  (~14 MB), `width.txt` and the Pythia log (σ).
+  - Produced with `scripts/reinterpretation/run_grid.sh`, which calls
+    `gen_hnl_delphes.sh` (MG5 3.6.4 → Pythia8 → Delphes 3.5.1, CSC-cluster
+    card; HNL decay displaced with `LesHouches:setLifetime = 2`).
+  - Cost: about 2 h on one 8-core node; about 0.2 GB kept.
+  - The human runs the grid and copies the files to the course area (path to
+    be decided).
+- **Reference yields for students to check against:** `yields_cutflow.txt`
+  and `yields_vs_V2.csv` per mass, from the instructor script
+  `solutions/reinterpretation/recast_point.py`.
+- **HEPData tables (ins1883075):** in `data/reinterpretation/`.
+- **Validated reference point:** τ mixing, 2 GeV, |V|² = 2e-4. The 2.6 × LO
+  recast excludes 3.7e-4 to 1.3e-2, against ~2e-4 read from the paper. It is
+  not part of the notebook.
 
-### Supporting pieces
+### Limitations to discuss (short list)
 
-- **Pipeline check:** run the generator-level line on the existing H→SS sample
-  and compare with full sim. CMS quotes 20–35% agreement.
-- **Mini-production (side exercise):**
-  `scripts/reinterpretation/gen_hnl_delphes.sh <mass> <mixing> 1000`.
-  It runs MG5 with a bundled `SM_HeavyN` UFO
-  (`scripts/reinterpretation/models/`), then Pythia8, then Delphes with the
-  CSC-cluster card. Students compare the output with full sim at generator
-  level.
-- **Inputs:** HEPData tables (ins1883075) go in `data/reinterpretation/`. The
-  original `cut_based_id.py` is not shown to students (no bug hunt).
-- **Limitations to discuss** (short list, to be refined):
-  1. The maps are validated only for H→SS (m_S 7–55 GeV, dd̄/ττ).
-  2. Cuts are applied at generator level.
-  3. Normalization corrections (NNLO, W pT).
-  4. Majorana vs Dirac.
-  5. Muon mixing is excluded.
-  6. Meson production is missing.
-  7. Trigger (pTmiss).
-
-### Sample request (supplied by humans)
-
-- Format: HNL full-sim ntuples in `displacedJetMuon_ntupler` format.
-- Points: W → ℓN, m_N = 1, 1.5, 2, 3, 4, 5, 6 GeV, τ mixing first, e mixing
-  second, at cτ ≈ 1 m and ≈ 10 m.
-- Fallback if production is tight: τ mixing only, at 1, 2, 4, 6 GeV, one cτ.
-- **New branches needed:** `gLLP_EMEnergy` and `gLLP_hadEnergy` per LLP, using
-  the CMS definition:
-  - take status-1 particles within 0.1 m of the decay vertex;
-  - π⁰, e and γ count as EM;
-  - everything else except ν and μ counts as hadronic.
-
-  The current H→SS ntuple (`MuonSystem` tree) has `gLLP_decay_vertex_*`,
-  `gLLP_e/pt/eta/phi/beta/ctau` and `gLLP_csc`, but no EM/hadronic split.
+1. The maps are validated only for H→SS (m_S 7–55 GeV, dd̄/ττ).
+2. Cuts are applied at generator level (Delphes jets start at 20 GeV, not
+   10 GeV).
+3. Normalization corrections (NNLO, W pT).
+4. Majorana vs Dirac.
+5. Meson production of HNLs is missing.
+6. Trigger (MET), which leads into the lepton-trigger discussion.
 
 ## Order of work
 
@@ -237,6 +235,10 @@ the others failed. Fixes (no re-run yet; the course lead runs the next round):
 ## Human to-dos
 
 - Copy the course data to `/store/user/cmsdas/2026/long_exercises/MDS/`.
-- Produce the HNL samples per the sample request.
+- ~~Run `scripts/reinterpretation/run_grid.sh`~~ (done 2026-12-07: 8 masses incl. 2.25 GeV; sample list and reference
+  yields are in `data/reinterpretation/`). Copy the per-mass `delphes.root` to
+  `/store/user/cmsdas/2026/long_exercises/MDS/reinterpretation/hnl_e/e_mN<m>/delphes.root`.
+- Digitize (or obtain) the published e-mixing curve of arXiv:2210.17446 Fig. 2 (right) as
+  `data/reinterpretation/published_e_mixing.csv` (columns `mN,V2`).
 - Refine the limitations list.
 - Final check of each notebook on EAF.
