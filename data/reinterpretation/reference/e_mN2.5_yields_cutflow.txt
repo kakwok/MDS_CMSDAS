@@ -1,0 +1,12 @@
+Expected signal yields, 137/fb, LO (k = 1); mN = 2.5 GeV, |V_lN|^2 = 2e-05, c*tau = 299.8 mm
+(generator cuts pT(N) >= 100 GeV, |eta(N)| < 3; sigma = 1.001 fb)
+step                                                            total   region A   region B
+produced, has an HNL                                            137.1                      
+produced, MET >= 200 GeV                                        10.05                      
+produced, |dphi(N, MET)| < 0.75                                 10.03                      
+produced, no jet within dR < 0.4                                9.709                      
+[compare] produced, electron pT > 30, |eta| < 2.5 (no MET cut)      41.02                      
+x P(decay in region and -5 < t < 12.5 ns)                      0.3828     0.1381     0.2448
+x cluster efficiency (Additional Fig. 7)                      0.08874    0.01004    0.07869
+x cut-based ID (Additional Fig. 8, cut_based_id.py)           0.08014    0.01004     0.0701
+x 2.6 (paper: NNLO sigma x 1.3, W pT x 2)                      0.2084

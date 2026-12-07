@@ -20,3 +20,13 @@ decay vertex; hadronic = all others except neutrinos and muons.
 
 The Delphes card `delphes_card_CMS_CSCCluster.tcl` (Delphes 3.5.1, LCG_110) implements these maps as
 `ClusterEfficiency` and `CutBasedIDEfficiency`; its LLP filter selects PDG id 1500001 only.
+
+## Ep08 HNL samples (not from HEPData)
+
+| File | Content |
+|---|---|
+| `hnl_e_samples.csv` | W -> eN samples of `scripts/reinterpretation/run_grid.sh` (2026-12-07): mass, generated \|V_eN\|², HNL width (MadGraph), matched cross section (Pythia) |
+| `reference/e_mN<m>_yields_cutflow.txt` | Reference signal yields per step, from `solutions/reinterpretation/recast_point.py` |
+| `reference/e_mN<m>_yields_vs_V2.csv` | Reference N_sig vs \|V_eN\|² (LO and x 2.6) |
+
+The Delphes files themselves are on EOS (`config.hnl_file`).
