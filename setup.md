@@ -50,6 +50,7 @@ Combine is installed later, in the [statistics episode]({{ page.root }}{% link _
 
 The notebooks read their input files from EOS through xrootd, which needs a grid proxy.
 
+You need a CERN grid certificate registered in the CMS VO; this is one of the CMSDAS pre-exercises.
 The first time, put your grid certificate in `~/.globus` of your EAF home.
 
 **If you already have a certificate on cmslpc**, it is in the `.globus` directory of your cmslpc home, which is mounted on EAF.
@@ -63,9 +64,12 @@ chmod 400 ~/.globus/usercert.pem ~/.globus/userkey.pem
 ~~~
 {: .language-bash}
 
-**Otherwise**, upload your certificate file (here `mycert.p12`) to your EAF home with the JupyterLab file browser, then:
+**Otherwise**, upload your certificate file (here `mycert.p12`) to your EAF home with the JupyterLab file browser
+(the upload goes to the folder open in the file browser: go to the top folder first).
+The commands below expect the file in the EAF home, so start them from there (`cd ~`), not from the exercise directory:
 
 ~~~
+cd ~
 mkdir -p ~/.globus && mv ~/mycert.p12 ~/.globus/ && cd ~/.globus
 rm -f usercert.pem userkey.pem
 openssl pkcs12 -in mycert.p12 -clcerts -nokeys -out usercert.pem

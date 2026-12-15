@@ -33,13 +33,15 @@ maps to constrain **heavy neutral leptons** (HNLs).
 
 ## The model: heavy neutral leptons
 
-An HNL $N$ is a neutral fermion that mixes with the Standard Model neutrinos with a strength $|V_{\ell N}|^2$ (we take electron
-mixing only, $|V_{eN}|^2$). It is produced in W decays, $pp \to W \to eN$, and decays through an off-shell W or Z to
+An HNL $N$ is a neutral fermion that mixes with the Standard Model neutrinos with a strength $\vert V_{\ell N}\vert^2$ (we take electron
+mixing only, $\vert V_{eN}\vert^2$). It is produced in W decays, $pp \to W \to eN$, and decays through an off-shell W or Z to
 $e\,q\bar q'$, $\nu\,q\bar q$, $\nu\,\ell\ell$ or $\nu\nu\nu$.
 
+<img src="{{ page.root }}/fig/hnl_feynman.svg" alt="Feynman diagram: pp to W to e N, with a displaced N decay through an off-shell W" style="width: 700px;"/>
+
 Both the production and the decay go through the mixing:
-* the cross section is proportional to $|V_{eN}|^2$;
-* the width is too, so the proper decay length $c\tau = \hbar c/\Gamma$ is proportional to $1/|V_{eN}|^2$ (roughly $c\tau \propto 1/(|V_{eN}|^2 m_N^5)$).
+* the cross section is proportional to $\vert V_{eN}\vert^2$;
+* the width is too, so the proper decay length $c\tau = \hbar c/\Gamma$ is proportional to $1/\vert V_{eN}\vert^2$ (roughly $c\tau \propto 1/(\vert V_{eN}\vert^2 m_N^5)$).
 
 For masses of a few GeV and small mixings, HNLs from W decays are very boosted ($\beta\gamma \sim 100$) and can fly several metres
 before decaying, into the muon system. Their decay products are invisible to the calorimeters, so the event has large MET, just like
@@ -49,7 +51,7 @@ our $h \to SS$ signal.
 >
 > We provide one Delphes sample per HNL mass, $m_N$ = 1-4 GeV, made with MadGraph 5, Pythia 8 and Delphes using the CMS card that
 > contains the MDS maps. The kinematics do not depend on the mixing, so one sample per mass is enough: we rescale the cross section and
-> $c\tau$ for any $|V_{eN}|^2$. No CMS full simulation is used, as in a real recast.
+> $c\tau$ for any $\vert V_{eN}\vert^2$. No CMS full simulation is used, as in a real recast.
 >
 > How the samples were made is shown at the end of the notebook (`scripts/reinterpretation/gen_hnl_delphes.sh`), but you do not
 > need to run it.
@@ -58,7 +60,7 @@ our $h \to SS$ signal.
 > ## Open a notebook
 >
 > Open the notebook `reinterpretation.ipynb`. Every step ends with a number you can compare with the reference yields in
-> `data/reinterpretation/reference/` (one cutflow and one table of signal yield vs $|V_{eN}|^2$ per mass).
+> `data/reinterpretation/reference/` (one cutflow and one table of signal yield vs $\vert V_{eN}\vert^2$ per mass).
 {: .checklist}
 
 ## Part 1: lifetime and cross section
@@ -74,17 +76,17 @@ mixing.
 
 > ## Solution 8.1
 >
-> With $\beta\gamma = p/m_N$ and $c\tau \propto 1/(|V|^2 m_N^5)$, the lab decay length scales as $1/(|V|^2 m_N^6)$. Doubling the
+> With $\beta\gamma = p/m_N$ and $c\tau \propto 1/(\vert V\vert^2 m_N^5)$, the lab decay length scales as $1/(\vert V\vert^2 m_N^6)$. Doubling the
 > mass moves the band down by a factor of about 64. Light HNLs reach the muon system even for tiny mixings because they are so boosted.
 {: .solution}
 
 ## Part 2: what CMS made public
 
 The maps are given in two decay regions:
-* region A: $391 < r < 695.5$ cm, $400 < |z| < 671$ cm, between the calorimeters and the first muon station;
-* region B: $671 < |z| < 1100$ cm, $r < 695.5$ cm, $|\eta| < 2$, inside the endcap muon stations.
+* region A: $391 < r < 695.5$ cm, $400 < \vert z\vert < 671$ cm, between the calorimeters and the first muon station;
+* region B: $671 < \vert z\vert < 1100$ cm, $r < 695.5$ cm, $\vert\eta\vert < 2$, inside the endcap muon stations.
 
-The notebook reads the HEPData tables and plots them, and walks you through the cut-based ID: the cluster $|\eta|$ cut depends on the
+The notebook reads the HEPData tables and plots them, and walks you through the cut-based ID: the cluster $\vert\eta\vert$ cut depends on the
 average station of the hits and on whether the hits are in more than one station.
 
 > ## Discussion 8.1
@@ -112,7 +114,7 @@ hadronic.
 ## Part 4: event selection
 
 The maps start from events that passed the rest of the analysis selection, which we apply to the Delphes events ourselves:
-MET ≥ 200 GeV, the HNL within $|\Delta\phi| < 0.75$ of the MET, and no jet within $\Delta R < 0.4$ of the HNL.
+MET ≥ 200 GeV, the HNL within $\vert\Delta\phi\vert < 0.75$ of the MET, and no jet within $\Delta R < 0.4$ of the HNL.
 You will make a cutflow in expected events for 137 fb$^{-1}$ and compare it with the reference.
 
 ## Part 5: where the HNL decays
@@ -134,8 +136,8 @@ You will compute $L_1$ and $L_2$ for region B from the region boundaries and the
 
 ## Part 6: from yield to limit
 
-Changing the mixing changes both the cross section ($\propto |V_{eN}|^2$) and the decay length ($\propto 1/|V_{eN}|^2$). You compute the
-expected signal yield $N_{sig}$ as a function of $|V_{eN}|^2$ and compare it with the 95% CL upper limit on the signal in the signal
+Changing the mixing changes both the cross section ($\propto \vert V_{eN}\vert^2$) and the decay length ($\propto 1/\vert V_{eN}\vert^2$). You compute the
+expected signal yield $N_{sig}$ as a function of $\vert V_{eN}\vert^2$ and compare it with the 95% CL upper limit on the signal in the signal
 region, $s_{95} = 6.89$ events (3 events observed, $2 \pm 1$ expected background; the same counting CL$_s$ as in the Limits episode).
 
 > ## Question 8.3
@@ -145,12 +147,12 @@ region, $s_{95} = 6.89$ events (3 events observed, $2 \pm 1$ expected background
 
 > ## Solution 8.3
 >
-> At small mixing the HNL is rarely produced and almost always decays far beyond the detector, so $N_{sig} \propto |V|^4$. At large mixing
+> At small mixing the HNL is rarely produced and almost always decays far beyond the detector, so $N_{sig} \propto \vert V\vert^4$. At large mixing
 > it decays before it reaches the muon system and the decay probability falls exponentially. The yield peaks where $\beta\gamma c\tau$ is a
 > few metres.
 {: .solution}
 
-Repeating this for every mass gives the excluded region in the $(m_N, |V_{eN}|^2)$ plane. Between the simulated masses the notebook
+Repeating this for every mass gives the excluded region in the $(m_N, \vert V_{eN}\vert^2)$ plane. Between the simulated masses the notebook
 interpolates at a fixed lab decay length, where the yield changes smoothly with the mass.
 
 > ## Discussion 8.3

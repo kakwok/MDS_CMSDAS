@@ -103,7 +103,14 @@ Finally, you will plot the geometric acceptance with respect to the LLP mean pro
 
 > ## New exercise (3.7, Ex3b, pending approval)
 >
-> Compute the acceptance from the LLP direction and boost alone, $p = e^{-L_1/\beta\gamma c\tau} - e^{-L_2/\beta\gamma c\tau}$, and find the $c\tau$ where it peaks.
+> Compute the acceptance from the LLP direction and boost alone, and find the $c\tau$ where it peaks.
+> An LLP enters the endcap muon system after a path $L_1$ and leaves it after $L_2$:
+>
+> <img src="{{ page.root }}/fig/endcap_L1_L2.svg" alt="Path lengths L1 and L2 through the endcap muon system for three LLP directions" style="width: 700px;"/>
+>
+> With $\lambda = \beta\gamma c\tau$, the LLP decays before a distance $x$ with probability $1 - e^{-x/\lambda}$, so it decays between $L_1$ and $L_2$ with
+> probability $p = (1 - e^{-L_2/\lambda}) - (1 - e^{-L_1/\lambda}) = e^{-L_1/\lambda} - e^{-L_2/\lambda}$.
+> If $L_2 \leq L_1$ (the grey line) or $\vert\eta\vert > 2.4$, the LLP never crosses the endcap volume: $p = 0$.
 {: .challenge}
 
 > ## Discussion 3.3
