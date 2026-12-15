@@ -11,8 +11,10 @@ The full instructions are on the lesson's [Setup page](https://kakwok.github.io/
    cmsrel CMSSW_14_1_0_pre4 && cd CMSSW_14_1_0_pre4/src && cmsenv
    git clone https://github.com/kakwok/MDS_CMSDAS.git -b eaf-upgrade-2026
    ```
-3. Grid proxy for EOS (xrootd) access. The first time, upload your `mycert.p12` to the EAF home, then:
+3. Grid proxy for EOS (xrootd) access. You need a CERN grid certificate registered in the CMS VO (a CMSDAS pre-exercise requirement).
+   The first time, upload your `mycert.p12` with the JupyterLab file browser to the EAF home (the top folder of the file browser), then, from the EAF home:
    ```bash
+   cd ~
    mkdir -p ~/.globus && mv ~/mycert.p12 ~/.globus/ && cd ~/.globus
    rm -f usercert.pem userkey.pem
    openssl pkcs12 -in mycert.p12 -clcerts -nokeys -out usercert.pem
