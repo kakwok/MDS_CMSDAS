@@ -62,10 +62,12 @@ def cut_based_id(nstation, avgstation, eta):
     return single_station | multi_station | cond3 | cond4
 
 
-def leading_cluster(ev, time_region="in-time", extra_fields=()):
+def select_events(ev, time_region="in-time", extra_fields=()):
     """Apply the full selection and return a dict of flat numpy arrays, one entry per selected event.
 
-    Always returns Nhits and dPhi of the leading selected cluster; MC samples also get the event weight
+    The cluster branches are stored leading first, so the first selected cluster ([:, 0]) is the leading one;
+    every selected event has at least one selected cluster.
+    Always returns Nhits and dPhi of that cluster; MC samples also get the event weight
     and the LLP proper decay lengths (gLLP_ctau). extra_fields are additional event-level branches.
     """
     sel_cls = cluster_selection(ev, time_region)
@@ -73,16 +75,15 @@ def leading_cluster(ev, time_region="in-time", extra_fields=()):
 
     cls = ev[sel_ev]
     sel_cls = sel_cls[sel_ev]
-    lead = lambda branch: ak.to_numpy(ak.firsts(cls[branch][sel_cls]))
+    nhits = ak.to_numpy(cls.cscRechitClusterSize[sel_cls][:, 0])
+    dphi = ak.to_numpy(abs(cls.cscRechitClusterMet_dPhi[sel_cls][:, 0]))
+    passid = ak.to_numpy(cut_based_id(
+        cls.cscRechitClusterNStation[sel_cls][:, 0],
+        cls.cscRechitClusterAvgStation[sel_cls][:, 0],
+        cls.cscRechitClusterEta[sel_cls][:, 0],
+    ))
 
-    passid = cut_based_id(
-        lead("cscRechitClusterNStation"), lead("cscRechitClusterAvgStation"), lead("cscRechitClusterEta")
-    )
-
-    out = {
-        "Nhits": lead("cscRechitClusterSize")[passid],
-        "dPhi": np.abs(lead("cscRechitClusterMet_dPhi"))[passid],
-    }
+    out = {"Nhits": nhits[passid], "dPhi": dphi[passid]}
     if "weight" in ev.fields:
         out["weight"] = ak.to_numpy(cls.weight * cls.pileupWeight * cls.metSF)[passid]
         out["gLLP_ctau"] = ak.to_numpy(cls.gLLP_ctau)[passid]
