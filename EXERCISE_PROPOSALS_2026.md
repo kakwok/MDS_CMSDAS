@@ -55,9 +55,9 @@ walk-through and a table mapping each line to a technique, instead of hiding it.
 | [x] ✅ | 3.2 | N | after [6] | Recompute βγ = p/m from `gLLP_pt/eta/e` and check it against `gLLP_beta`. Plot βγ for m_S = 40 GeV. **Kept (review 2026-12-22): the βγ cross-check against `gLLP_beta` removed; βγ = p/m reused in 3.7.** | Boost; why lab decay lengths are longer than cτ | ★★ | |
 | — | 3.3 | M | [9],[15] | Write the exponential model and fit it with `curve_fit` using bin errors. Report cτ ± σ. | Exponential decay; fit uncertainty (replaces the ROOT fit) | ★★ | ✓ |
 | — | 3.4 | M | [12] | Derive and implement `weight_calc` for two independent LLPs | Likelihood ratio for lifetime reweighting | ★★ | ✓ |
-| [x] ✅ | 3.5 | N | after [15] | Reweight 10 m → 0.1 m and compare with the true 0.1 m sample. Compute the effective sample size (Σw)²/Σw². **Kept, changed (review 2026-12-22): reweight 0.1 m → 10 m (the direction that fails), before/after/true plot, N_eff per bin.** | Where reweighting stops working; why [21] uses the nearest sample | ★★★ | ✓ |
+| [x] ✅ | 3.5 | N | after [15] | Reweight 10 m → 0.1 m and compare with the true 0.1 m sample. Compute the effective sample size (Σw)²/Σw². **Kept, changed (review 2026-12-22): reweight 0.1 m → 10 m (the direction that fails), before/after/true plot, N_eff per bin. Round 2 (2026-12-23): reweight 1 m → 2, 5, 10 m instead; N_eff/N = r(2−r) per LLP.** | Where reweighting stops working; why [21] uses the nearest sample | ★★★ | ✓ |
 | — | 3.6 | M | [18] | Define the endcap muon-system volume from the TDR figure | Detector geometry | ★ | |
-| [x] ✅ | 3.7 | N | after [23] | Analytic acceptance e^(−L₁/βγcτ) − e^(−L₂/βγcτ) with ⟨βγ⟩, overlaid on the MC curve. Find the cτ where acceptance peaks. **Kept, split into 3b.1 (p per LLP), 3b.2 (event acceptance), 3b.3 (peak = geometry / boost) (review 2026-12-22).** | Why the search is most sensitive at cτ of a few metres | ★★★ | ✓ |
+| [x] ✅ | 3.7 | N | after [23] | Analytic acceptance e^(−L₁/βγcτ) − e^(−L₂/βγcτ) with ⟨βγ⟩, overlaid on the MC curve. Find the cτ where acceptance peaks. **Kept, split into 3b.1 (p per LLP), 3b.2 (event acceptance), 3b.3 (peak = geometry / boost) (review 2026-12-22). Round 2 (2026-12-23): students derive the formulas of 3b.1/3b.2; 3b.3 is a demonstration (λ*(θ), cτ* per LLP); ends with the analytic vs MC overlay.** | Why the search is most sensitive at cτ of a few metres | ★★★ | ✓ |
 
 ## Ep04: MDS reconstruction (`MDS_reconstruction.ipynb`)
 
@@ -66,7 +66,7 @@ walk-through and a table mapping each line to a technique, instead of hiding it.
 | — | 4.1 | M | [24] | Fill in the cluster time and the station properties in `computeCluster` | Strip and wire timing; shower depth in stations | ★ | |
 | [ ] ⏳ | 4.2 | N | after [26] | Scan DBSCAN `eps` and `minPoint` on about 500 events. Compare signal efficiency with the number of clusters per data event. | Shower size in η–φ vs pileup noise | ★★ | |
 | — | 4.3 | M | [53],[58] | Denominator and numerator masks | Definition of an efficiency | ★ | ✓ |
-| [x] ✅ | 4.4 | N | after [68] | Efficiency vs LLP energy (`gLLP_e`) and in the 2D r–z plane **Kept (review 2026-12-22): numerator/denominator in one histogram with a dataset axis; `plot_efficiency`, `plot_efficiency_2d`.** | Steel absorber, shower containment. Feeds the Ep08 efficiency maps. | ★★ | ✓ |
+| [x] ✅ | 4.4 | N | after [68] | Efficiency vs LLP energy (`gLLP_e`) and in the 2D r–z plane **Kept (review 2026-12-22): numerator/denominator in one histogram with a dataset axis; `plot_efficiency`, `plot_efficiency_2d`. Round 2 (2026-12-23): accepted, fill-syntax hint added.** | Steel absorber, shower containment. Feeds the Ep08 efficiency maps. | ★★ | ✓ |
 | [ ] ⏳ | 4.5 | N | after [71] | Residual z_cls − z_LLP. Why is the cluster downstream of the decay? | Longitudinal shower development | ★★ | |
 | [ ] ⏳ | 4.6 | — | — | Retire `signal_efficiency_plots.ipynb` (see the notes) | — | — | ✓ |
 
@@ -96,9 +96,9 @@ walk-through and a table mapping each line to a technique, instead of hiding it.
 | Approve | ID | Type | Cell | Exercise | Physics concept | ★ | Rec |
 |---|---|---|---|---|---|---|---|
 | — | 7.1 | M | create_datacard [12] | The original 2025 exercise: data counts and signal yields (with lifetime reweighting) in bins B, C, D | ABCD bins, signal model for a lifetime scan | ★ | ✓ |
-| [x] ✅ | 7.2 | N | before Combine | Counting CLs by hand for one cτ (n = 3, b from ABCD) with scipy; compare with Combine **Kept, split into 7.2a–d with explanations (review 2026-12-22).** | What AsymptoticLimits computes | ★★ | ✓ |
+| [x] ✅ | 7.2 | N | before Combine | Counting CLs by hand for one cτ (n = 3, b from ABCD) with scipy; compare with Combine **Kept, split into 7.2a–d with explanations (review 2026-12-22). Round 2 (2026-12-23): optional bonus, with warm-ups for `poisson.cdf` and `brentq`.** | What AsymptoticLimits computes | ★★ | ✓ |
 | ❌ | 7.3 | M | limitPlot [3] | Convert Combine's r into a BR limit (division by the signal norm) **Dropped (review 2026-12-22): the r → BR conversion is given code.** | Signal strength vs branching ratio | ★ | |
-| [ ] ⏳ | 7.4 | N | limitPlot end | Overlay 1/(acceptance × efficiency) from Ep03/Ep04 on the limit curve | Why the limit curve has its shape | ★★ | ✓ |
+| [ ] ❌ | 7.4 | N | limitPlot end | Overlay 1/(acceptance × efficiency) from Ep03/Ep04 on the limit curve **Dropped (review 2026-12-23).** | Why the limit curve has its shape | ★★ | ✓ |
 | [ ] ⏳ | 7.5 | N | optional | Rerun Combine without `ggH_higgsPt` and compare the expected limits | Effect of systematic uncertainties | ★★ | |
 
 ## Ep08: Reinterpretation (new chapter, `reinterpretation.ipynb`), draft for approval
